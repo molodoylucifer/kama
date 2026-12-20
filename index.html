@@ -44,7 +44,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .paper .lead{color:var(--paper-muted)}
 .hand{font-family:var(--hand);font-weight:700}
 
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:transform .2s,background .2s,color .2s,border-color .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn-red{background:var(--red);color:#fff8ee}
 .btn-red:hover{background:var(--red-deep)}
@@ -72,26 +72,18 @@ header.scrolled{background:rgba(16,19,14,.86);backdrop-filter:blur(14px);border-
 .nav .btn{padding:11px 18px;font-size:14px}
 
 /* hero */
-.hero{position:relative;padding:140px 0 80px;min-height:100vh;display:flex;align-items:center;overflow:hidden;
-  background:radial-gradient(1100px 600px at 80% 30%,rgba(210,58,34,.14),transparent 60%),radial-gradient(800px 500px at 0% 100%,rgba(36,48,32,.9),transparent 70%),var(--ink)}
-.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero{position:relative;min-height:100vh;padding:150px 0 0;overflow:hidden;
+  background:radial-gradient(900px 560px at 80% 30%,rgba(227,166,59,.14),transparent 62%),radial-gradient(800px 500px at 0% 40%,rgba(36,48,32,.85),transparent 70%),var(--ink)}
+.hero-text{position:relative;z-index:2;max-width:540px;padding-bottom:150px}
 .coords{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .coords b{color:var(--ochre);font-weight:700}
 .hero h1{font-family:var(--display);font-weight:600;font-size:clamp(58px,8.4vw,124px);line-height:.88;letter-spacing:-.02em;margin:26px 0 28px}
 .hero h1 em{font-style:italic;color:var(--red);display:block}
-.hero p{font-size:clamp(17px,1.5vw,20px);color:var(--cream-muted);max-width:46ch;margin-bottom:36px}
+.hero p{font-size:clamp(17px,1.5vw,20px);color:var(--cream-muted);max-width:44ch;margin-bottom:36px}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
-.hero-art{position:relative;aspect-ratio:1/1.08}
-.cap{position:absolute;inset:0 6% 8% 6%;border-radius:50% 50% 14px 14px/58% 58% 14px 14px;background:var(--red);overflow:hidden;box-shadow:0 40px 90px -30px rgba(210,58,34,.55)}
-.cap::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(circle at 18% 30%,var(--paper) 0 5%,transparent 5.4%),
-  radial-gradient(circle at 42% 14%,var(--paper) 0 3.4%,transparent 3.8%),
-  radial-gradient(circle at 70% 22%,var(--paper) 0 4.4%,transparent 4.8%),
-  radial-gradient(circle at 86% 46%,var(--paper) 0 3%,transparent 3.4%),
-  radial-gradient(circle at 30% 52%,var(--paper) 0 2.4%,transparent 2.8%);opacity:.92}
-.hero-photo{position:absolute;inset:14% 0 0 0;border-radius:16px;overflow:hidden;background:var(--moss)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:35% 60%}
-.stamp{position:absolute;right:-6px;bottom:4%;width:132px;height:132px;border-radius:50%;background:var(--paper);color:var(--paper-ink);display:grid;place-items:center;text-align:center;transform:rotate(-12deg);box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
+.hero-art{position:absolute;right:0;bottom:0;width:min(58vw,1100px);z-index:1;pointer-events:none}
+.hero-art img{width:100%;display:block;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22%);mask-image:linear-gradient(to right,transparent 0,#000 22%)}
+.stamp{position:absolute;right:6%;top:-6%;width:132px;height:132px;border-radius:50%;background:var(--paper);color:var(--paper-ink);display:grid;place-items:center;text-align:center;transform:rotate(-12deg);box-shadow:0 18px 40px -12px rgba(0,0,0,.6);z-index:2}
 .stamp span{font-family:var(--hand);font-size:24px;line-height:1;padding:12px}
 .stamp::before{content:"";position:absolute;inset:7px;border:1.5px dashed var(--red);border-radius:50%}
 
@@ -120,14 +112,23 @@ section{position:relative}
 /* directions */
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:56px}
 .dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.dir{position:relative;text-decoration:none;background:#fbf6ea;border-radius:var(--radius);padding:14px 14px 22px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 18px 40px -26px rgba(28,31,24,.45);transition:transform .3s}
-.dir:nth-child(odd){transform:rotate(-1.2deg)}.dir:nth-child(even){transform:rotate(1deg)}
-.dir:hover{transform:rotate(0) translateY(-6px)}
-.dir figure{aspect-ratio:4/4.4;border-radius:10px;overflow:hidden;background:var(--paper-2)}
-.dir img{width:100%;height:100%;object-fit:cover}
-.dir h3{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--red-deep);margin:12px 6px 4px;line-height:1.1}
-.dir p{font-size:14.5px;color:var(--paper-muted);margin:0 6px 14px}
-.dir .go{margin:0 6px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.dir{min-width:0;position:relative;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;padding:8px 6px 0}
+.pola{width:100%;background:#f8f4ea;padding:12px 12px 0;border-radius:3px;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.7),rgba(226,214,188,.35));
+  box-shadow:0 1px 1px rgba(0,0,0,.08),0 22px 40px -22px rgba(28,31,24,.55),inset 0 0 0 1px rgba(28,31,24,.05);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.dir:nth-child(1) .pola{transform:rotate(-2.4deg)}
+.dir:nth-child(2) .pola{transform:rotate(1.6deg)}
+.dir:nth-child(3) .pola{transform:rotate(-1.2deg)}
+.dir:nth-child(4) .pola{transform:rotate(2.2deg)}
+.dir:hover .pola{transform:rotate(0) translateY(-8px);box-shadow:0 1px 1px rgba(0,0,0,.08),0 34px 50px -24px rgba(28,31,24,.6)}
+.pola img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:1px;background:var(--paper-2);
+  filter:saturate(1.05) contrast(1.04);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.pola figcaption{white-space:nowrap;font-family:var(--hand);font-weight:500;font-size:clamp(22px,2.1vw,28px);line-height:1;color:#2f3f8f;padding:14px 4px 18px;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgba(47,63,143,.45)}
+.dir p{font-size:14.5px;color:var(--paper-muted);margin:20px 4px 8px}
+.dir .go{margin:0 4px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-ink)}
+.dir:hover .go{color:var(--red-deep)}
 
 /* catalog */
 .perks{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
@@ -321,9 +322,13 @@ section{position:relative}
 @media (max-width:880px){
   .nav ul,.nav .btn{display:none}
   .burger{display:grid;place-items:center}
-  .hero{padding-top:110px;min-height:auto}
+  .hero{padding-top:110px}
   .hero-grid,.about,.prod,.notes,.contact-band,.places{grid-template-columns:1fr}
-  .hero-art{max-width:520px;width:100%;margin:0 auto}
+  .hero{min-height:0}
+  .hero-text{padding-bottom:0}
+  .hero-art{position:relative;width:auto;margin-top:28px;overflow:hidden}
+  .hero-art img{width:135%;max-width:none;margin-left:-24%;-webkit-mask-image:none;mask-image:none}
+  .stamp{right:4%;top:0}
   .about-photo{position:relative;top:0;max-width:420px}
   .intro{grid-template-columns:auto 1fr}
   .intro .btn{grid-column:1/-1;justify-self:start}
@@ -342,7 +347,7 @@ section{position:relative}
   .card-foot{flex-direction:column;align-items:stretch}
   .add{justify-content:center}
   .dirs{grid-template-columns:1fr 1fr;gap:12px}
-  .dir h3{font-size:22px}.dir p{display:none}
+  .pola{padding:8px 8px 0}.pola figcaption{font-size:19px;white-space:normal;padding:10px 2px 12px}.dir p{display:none}
   .socials{grid-template-columns:1fr}
   .foot{grid-template-columns:1fr}
   .stamp{width:104px;height:104px}.stamp span{font-size:19px}
@@ -395,8 +400,8 @@ section{position:relative}
 
 <!-- HERO -->
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
+  <div class="wrap">
+    <div class="hero-text">
       <div class="coords rv"><b>Полевой дневник</b> · Владивосток → Вьетнам · грибы, люди, дороги</div>
       <h1 class="rv">Куда меня <em>занесло?</em></h1>
       <p class="rv">Доброго времени, искатель! Рад приветствовать тебя в нашей лавке. На просторах интернета легко потеряться, так что рад, что ты сюда заглянул.</p>
@@ -405,11 +410,10 @@ section{position:relative}
         <a class="btn btn-line" href="#about">Познакомиться со мной</a>
       </div>
     </div>
-    <div class="hero-art rv" aria-hidden="true">
-      <div class="cap"></div>
-      <div class="hero-photo"><img src="https://static.tildacdn.com/tila3134-3333-4930-b537-316536313037/Backgr.webp" alt=""></div>
-      <div class="stamp"><span>до встречи на пути!</span></div>
-    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <img src="https://static.tildacdn.com/tila3134-3333-4930-b537-316536313037/Backgr.webp" alt="" fetchpriority="high">
+    <div class="stamp"><span>до встречи на пути!</span></div>
   </div>
 </section>
 
@@ -443,20 +447,20 @@ section{position:relative}
     </div>
     <div class="dirs">
       <a class="dir rv" href="#catalog" data-go="Пищевые добавки">
-        <figure><img src="https://static.tildacdn.com/tila3636-3735-4264-a638-393933663363/img1.png" alt="Грибная продукция" loading="lazy"></figure>
-        <h3>Грибная продукция</h3><p>Основное направление нашего производства.</p><div class="go">Смотреть каталог ↗</div>
+        <figure class="pola"><img src="https://thb.tildacdn.com/stor3463-3336-4330-b931-333431633733/-/resize/800x/51485950.jpg" alt="Грибная продукция" loading="lazy" style="object-position:50% 55%"><figcaption>Грибная продукция</figcaption></figure>
+        <p>Основное направление нашего производства.</p><div class="go">Смотреть каталог ↗</div>
       </a>
       <a class="dir rv" href="#catalog" data-go="Наборы">
-        <figure><img src="https://static.tildacdn.com/tila3861-3639-4538-a238-323864393338/img2.png" alt="Грибные смеси" loading="lazy"></figure>
-        <h3>Грибные смеси</h3><p>Разные форматы и сочетания.</p><div class="go">Смотреть каталог ↗</div>
+        <figure class="pola"><img src="https://thb.tildacdn.com/stor6239-3664-4234-b465-616430636239/-/resize/800x/53668280.jpg" alt="Грибные смеси" loading="lazy" style="object-position:50% 45%"><figcaption>Грибные смеси</figcaption></figure>
+        <p>Разные форматы и сочетания.</p><div class="go">Смотреть каталог ↗</div>
       </a>
       <a class="dir rv" href="#catalog" data-go="Чай">
-        <figure><img src="https://static.tildacdn.com/tila3864-6636-4337-a232-303434386663/noroot.png" alt="Травяные сборы" loading="lazy"></figure>
-        <h3>Травяные сборы</h3><p>Травы и чайные сочетания для неспешных пауз.</p><div class="go">Смотреть каталог ↗</div>
+        <figure class="pola"><img src="https://static.tildacdn.com/stor6134-3739-4965-b630-306237663161/37154688.png" alt="Травяные сборы" loading="lazy" style="object-position:50% 50%"><figcaption>Травяные сборы</figcaption></figure>
+        <p>Травы и чайные сочетания для неспешных пауз.</p><div class="go">Смотреть каталог ↗</div>
       </a>
       <a class="dir rv" href="#catalog" data-go="Больше">
-        <figure><img src="https://static.tildacdn.com/tila3732-3866-4466-b066-663438373062/noroot.png" alt="Новинки" loading="lazy"></figure>
-        <h3>Новинки</h3><p>Новые продукты и небольшие партии проекта.</p><div class="go">Смотреть каталог ↗</div>
+        <figure class="pola"><img src="https://thb.tildacdn.com/stor6338-6164-4233-b837-303434303931/-/resize/800x/41765601.jpg" alt="Другие находки" loading="lazy" style="object-position:50% 50%"><figcaption>Другие находки</figcaption></figure>
+        <p>Новые продукты и небольшие партии проекта.</p><div class="go">Смотреть каталог ↗</div>
       </a>
     </div>
   </div>

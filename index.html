@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мухоморие — грибная лавка, практики и путешествия</title>
+<meta name="description" content="Курс Мухомора Красного, Пантерного от 500 рублей. Быстрая доставка по СНГ. Церемонии Камбо, Садху, Рапэ во Владивостоке. Самовывоз в тот же день в Санкт-Петербурге">
+<meta name="keywords" content="Мухомор, микродозинг, мухомор красный, медитации, Камбо, Рапэ, Садху, гвоздестояние, духовные практики, церемония, йога, Владивосток, спб, Санкт-Петербург, купить, ежовик, кордицепс">
+<meta property="og:title" content="Мухоморие — грибная лавка, практики и путешествия">
+<meta property="og:description" content="Грибная продукция, травяные сборы и пространство для встреч во Владивостоке.">
+<meta property="og:image" content="https://static.tildacdn.com/tild3831-6631-4532-a438-393531653939/_-1.png">
+<meta name="theme-color" content="#10130e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 34C6 18 18 8 32 8s26 10 26 26z' fill='%23d23a22'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%23efe6d2'/%3E%3Ccircle cx='38' cy='17' r='3' fill='%23efe6d2'/%3E%3Ccircle cx='45' cy='28' r='3.5' fill='%23efe6d2'/%3E%3Cpath d='M24 34h16l-3 24H27z' fill='%23efe6d2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10130e; --moss:#1a2317; --moss-2:#243020; --line:rgba(239,230,210,.14);
+  --paper:#efe6d2; --paper-2:#e4d8bd; --paper-ink:#1c1f18; --paper-muted:#5d5c4c;
+  --red:#d23a22; --red-deep:#a52914; --ochre:#e3a63b; --cream-muted:rgba(239,230,210,.66);
+  --display:"Cormorant",Georgia,serif; --body:"Manrope",system-ui,sans-serif; --hand:"Caveat",cursive;
+  --radius:18px; --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--red);color:#fff;padding:8px 14px;border-radius:8px;z-index:200}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+
+/* labels */
+.entry{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ochre)}
+.entry::before{content:attr(data-n);font-family:var(--display);font-style:italic;font-size:22px;letter-spacing:0;text-transform:none;color:var(--red)}
+.entry::after{content:"";flex:0 0 60px;border-top:1px dashed currentColor;opacity:.6}
+.paper .entry{color:var(--red-deep)}
+.h2{font-family:var(--display);font-weight:600;font-size:clamp(40px,5.6vw,76px);line-height:.98;letter-spacing:-.01em;margin:18px 0 22px}
+.h2 em{font-style:italic;color:var(--red)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--cream-muted);max-width:56ch}
+.paper .lead{color:var(--paper-muted)}
+.hand{font-family:var(--hand);font-weight:700}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff8ee}
+.btn-red:hover{background:var(--red-deep)}
+.btn-line{border-color:var(--line);color:var(--paper)}
+.btn-line:hover{border-color:var(--paper)}
+.paper .btn-line{border-color:rgba(28,31,24,.25);color:var(--paper-ink)}
+.paper .btn-line:hover{border-color:var(--paper-ink)}
+.arrow{transition:transform .2s}.btn:hover .arrow{transform:translateX(4px)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(16,19,14,.86);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-style:italic;font-weight:700;font-size:30px;letter-spacing:-.01em}
+.logo svg{width:34px;height:34px}
+.nav ul{display:flex;gap:30px;list-style:none}
+.nav ul a{text-decoration:none;font-size:15px;font-weight:600;color:var(--cream-muted);transition:color .2s}
+.nav ul a:hover{color:var(--paper)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.cart-btn{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:transparent}
+.cart-btn:hover{border-color:var(--paper)}
+.cart-count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .25s}
+.cart-count.on{transform:scale(1)}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:transparent}
+.nav .btn{padding:11px 18px;font-size:14px}
+
+/* hero */
+.hero{position:relative;padding:140px 0 80px;min-height:100vh;display:flex;align-items:center;overflow:hidden;
+  background:radial-gradient(1100px 600px at 80% 30%,rgba(210,58,34,.14),transparent 60%),radial-gradient(800px 500px at 0% 100%,rgba(36,48,32,.9),transparent 70%),var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.coords{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.coords b{color:var(--ochre);font-weight:700}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(58px,8.4vw,124px);line-height:.88;letter-spacing:-.02em;margin:26px 0 28px}
+.hero h1 em{font-style:italic;color:var(--red);display:block}
+.hero p{font-size:clamp(17px,1.5vw,20px);color:var(--cream-muted);max-width:46ch;margin-bottom:36px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-art{position:relative;aspect-ratio:1/1.08}
+.cap{position:absolute;inset:0 6% 8% 6%;border-radius:50% 50% 14px 14px/58% 58% 14px 14px;background:var(--red);overflow:hidden;box-shadow:0 40px 90px -30px rgba(210,58,34,.55)}
+.cap::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 18% 30%,var(--paper) 0 5%,transparent 5.4%),
+  radial-gradient(circle at 42% 14%,var(--paper) 0 3.4%,transparent 3.8%),
+  radial-gradient(circle at 70% 22%,var(--paper) 0 4.4%,transparent 4.8%),
+  radial-gradient(circle at 86% 46%,var(--paper) 0 3%,transparent 3.4%),
+  radial-gradient(circle at 30% 52%,var(--paper) 0 2.4%,transparent 2.8%);opacity:.92}
+.hero-photo{position:absolute;inset:14% 0 0 0;border-radius:16px;overflow:hidden;background:var(--moss)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:35% 60%}
+.stamp{position:absolute;right:-6px;bottom:4%;width:132px;height:132px;border-radius:50%;background:var(--paper);color:var(--paper-ink);display:grid;place-items:center;text-align:center;transform:rotate(-12deg);box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
+.stamp span{font-family:var(--hand);font-size:24px;line-height:1;padding:12px}
+.stamp::before{content:"";position:absolute;inset:7px;border:1.5px dashed var(--red);border-radius:50%}
+
+/* marquee */
+.marquee{background:var(--red);color:#fff8ee;overflow:hidden;border-block:1px solid rgba(0,0,0,.2)}
+.marquee-track{display:flex;width:max-content;animation:run 34s linear infinite}
+.marquee span{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(30px,4vw,52px);padding:14px 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.marquee span::after{content:"✺";font-style:normal;font-size:.6em;opacity:.8}
+@keyframes run{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
+
+/* sections */
+section{position:relative}
+.pad{padding:clamp(80px,11vw,140px) 0}
+.paper{background:var(--paper);color:var(--paper-ink)}
+.moss{background:var(--moss)}
+.spots{background-image:radial-gradient(rgba(28,31,24,.07) 1.4px,transparent 1.6px);background-size:22px 22px}
+
+/* intro */
+.intro{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;padding:56px 0;border-bottom:1px solid var(--line)}
+.avatar{width:112px;height:112px;border-radius:50%;overflow:hidden;border:3px solid var(--red)}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:40% 55%}
+.intro p{font-size:18px;color:var(--cream-muted);max-width:70ch}
+.intro p strong{color:var(--paper);font-weight:700}
+
+/* directions */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+.dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.dir{position:relative;text-decoration:none;background:#fbf6ea;border-radius:var(--radius);padding:14px 14px 22px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 18px 40px -26px rgba(28,31,24,.45);transition:transform .3s}
+.dir:nth-child(odd){transform:rotate(-1.2deg)}.dir:nth-child(even){transform:rotate(1deg)}
+.dir:hover{transform:rotate(0) translateY(-6px)}
+.dir figure{aspect-ratio:4/4.4;border-radius:10px;overflow:hidden;background:var(--paper-2)}
+.dir img{width:100%;height:100%;object-fit:cover}
+.dir h3{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--red-deep);margin:12px 6px 4px;line-height:1.1}
+.dir p{font-size:14.5px;color:var(--paper-muted);margin:0 6px 14px}
+.dir .go{margin:0 6px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+
+/* catalog */
+.perks{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.perk{font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(210,58,34,.1);color:var(--red-deep)}
+.consult{display:flex;gap:16px;align-items:flex-start;max-width:420px;background:var(--paper-ink);color:var(--paper);padding:22px 24px;border-radius:var(--radius)}
+.consult svg{flex:none;margin-top:2px}
+.consult p{font-size:15px;color:var(--cream-muted)}
+.consult b{display:block;color:var(--paper);font-size:16px;margin-bottom:4px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filter{padding:10px 18px;border-radius:999px;border:1.5px solid rgba(28,31,24,.18);background:transparent;font-size:14px;font-weight:700;color:var(--paper-ink);transition:all .2s}
+.filter:hover{border-color:var(--paper-ink)}
+.filter[aria-pressed="true"]{background:var(--paper-ink);border-color:var(--paper-ink);color:var(--paper)}
+.search{display:flex;align-items:center;gap:10px;border-bottom:1.5px solid rgba(28,31,24,.25);padding:8px 2px;margin-bottom:36px;max-width:420px}
+.search input{border:0;background:transparent;font:inherit;font-size:16px;width:100%;color:var(--paper-ink);outline:none}
+.search input::placeholder{color:var(--paper-muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{display:flex;flex-direction:column;background:#fbf6ea;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(28,31,24,.08);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 46px -28px rgba(28,31,24,.5)}
+.card figure{aspect-ratio:1/1;background:var(--paper-2);overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.card .cat{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red-deep);margin-bottom:6px}
+.card h3{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.08;margin-bottom:8px}
+.card .desc{font-size:14px;color:var(--paper-muted);line-height:1.5;white-space:pre-line}
+.card details{margin-top:8px;font-size:13.5px;color:var(--paper-muted)}
+.card summary{cursor:pointer;font-weight:700;color:var(--paper-ink);list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary::after{content:" +"}
+.card details[open] summary::after{content:" −"}
+.card details p{margin-top:8px;white-space:pre-line;max-height:240px;overflow:auto;padding-right:6px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:16px}
+.price{font-family:var(--display);font-size:28px;font-weight:700;white-space:nowrap}
+.add{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;border:0;background:var(--paper-ink);color:var(--paper);font-size:13.5px;font-weight:700;transition:background .2s}
+.add:hover{background:var(--red)}
+.add.done{background:var(--red)}
+.empty{grid-column:1/-1;padding:40px 0;color:var(--paper-muted)}
+.cat-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px;padding-top:32px;border-top:1px dashed rgba(28,31,24,.25)}
+
+/* practices */
+.notice{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:var(--red);color:#fff8ee;border-radius:var(--radius);padding:24px 30px;margin-bottom:56px}
+.notice .hand{font-size:34px;line-height:1}
+.notice p{flex:1;min-width:240px;font-size:16px}
+.notice b{font-weight:800}
+.practices{display:grid;gap:0;border-top:1px solid var(--line)}
+.practice{display:grid;grid-template-columns:80px 1.1fr 1.4fr auto;gap:32px;padding:34px 0;border-bottom:1px solid var(--line);align-items:start}
+.practice .num{font-family:var(--display);font-style:italic;font-size:44px;color:var(--red);line-height:1}
+.practice h3{font-family:var(--display);font-size:clamp(28px,3vw,38px);font-weight:600;line-height:1.05}
+.practice .meta{display:flex;gap:14px;margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ochre)}
+.practice .text{color:var(--cream-muted);font-size:15.5px}
+.practice .text p+p{margin-top:10px}
+.practice .text ul,.practice .text ol{padding-left:18px;margin-top:8px}
+.practice .text li{margin-top:4px}
+.practice .text b{color:var(--paper)}
+.practice .more{margin-top:10px}
+.practice .more summary{cursor:pointer;color:var(--paper);font-weight:700;font-size:14px}
+.practice-cta{text-align:right}
+.practice-cta .price{display:block;margin-bottom:12px;color:var(--paper)}
+
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+.about-photo{position:sticky;top:110px}
+.polaroid{background:#fbf6ea;padding:14px 14px 60px;border-radius:6px;box-shadow:0 30px 60px -30px rgba(28,31,24,.55);transform:rotate(-2deg);position:relative}
+.polaroid img{border-radius:3px;width:100%;aspect-ratio:1/1;object-fit:cover}
+.polaroid .hand{position:absolute;left:22px;bottom:14px;font-size:30px;color:var(--red-deep)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px}
+.tags span{font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;border:1.5px solid rgba(28,31,24,.2)}
+.about-text p{font-size:18px;color:#34352c;margin-bottom:18px;max-width:62ch}
+.about-text p:first-of-type::first-letter{font-family:var(--display);font-weight:700;font-size:86px;float:left;line-height:.8;margin:6px 12px 0 0;color:var(--red)}
+.quote{font-family:var(--display);font-style:italic;font-size:clamp(26px,2.6vw,34px);line-height:1.2;color:var(--paper-ink);border-left:3px solid var(--red);padding:4px 0 4px 22px;margin:30px 0}
+.clamp{position:relative;max-height:560px;overflow:hidden;transition:max-height .6s ease}
+.clamp::after{content:"";position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(transparent,var(--paper));transition:opacity .4s}
+.clamp.open{max-height:3000px}.clamp.open::after{opacity:0;pointer-events:none}
+.sign{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:24px}
+.sign .hand{font-size:36px;color:var(--red-deep)}
+
+/* production */
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.collage{position:relative;aspect-ratio:1/1}
+.collage img{position:absolute;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.collage .c1{left:0;bottom:0;width:62%}
+.collage .c2{right:0;top:0;width:52%}
+.collage .c3{left:6%;top:8%;width:52%}
+.prod .h2 em{color:var(--ochre)}
+.prod-points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0}
+.prod-points div{border:1px solid var(--line);border-radius:14px;padding:18px}
+.prod-points b{display:block;font-family:var(--display);font-size:24px;font-weight:700;margin-bottom:4px}
+.prod-points span{font-size:13.5px;color:var(--cream-muted)}
+.cert{display:flex;gap:18px;align-items:center;border-top:1px solid var(--line);padding-top:26px}
+.cert button{border:0;background:none;padding:0}
+.cert img{width:86px;height:110px;object-fit:cover;border-radius:6px;border:2px solid var(--paper)}
+.cert p{font-size:14.5px;color:var(--cream-muted)}
+.cert p b{color:var(--paper);display:block;font-size:16px}
+
+/* places */
+.places{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.place{background:#fbf6ea;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(28,31,24,.08)}
+.place figure{aspect-ratio:16/10;overflow:hidden;position:relative}
+.place img{width:100%;height:100%;object-fit:cover}
+.place .pin{position:absolute;left:18px;top:18px;background:var(--paper-ink);color:var(--paper);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.place-body{padding:28px 30px 30px;display:flex;flex-direction:column;gap:12px;flex:1}
+.place h3{font-family:var(--display);font-size:clamp(38px,4vw,54px);font-weight:600;line-height:1}
+.place h3 small{display:block;font-family:var(--body);font-size:14px;font-weight:700;color:var(--paper-muted);letter-spacing:.02em;margin-top:8px}
+.place p{color:var(--paper-muted)}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:15px;padding:14px 0;border-block:1px dashed rgba(28,31,24,.22)}
+.hours dt{font-weight:700}
+.place .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.delivery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.delivery div{background:var(--paper-2);border-radius:var(--radius);padding:24px}
+.delivery b{font-family:var(--display);font-size:26px;display:block;line-height:1.1;margin-bottom:6px}
+.delivery span{font-size:14.5px;color:var(--paper-muted)}
+
+/* notes */
+.notes{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.social{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-radius:16px;border:1px solid var(--line);text-decoration:none;font-family:var(--display);font-size:28px;font-weight:600;transition:background .25s,border-color .25s}
+.social small{display:block;font-family:var(--body);font-size:13px;font-weight:500;color:var(--cream-muted)}
+.social:hover{background:var(--red);border-color:var(--red)}
+.social:hover small{color:#fff8ee}
+.notes-art{position:relative;aspect-ratio:1/1}
+.notes-art img{position:absolute;border:10px solid #fbf6ea;border-bottom-width:40px;border-radius:4px;box-shadow:0 24px 50px -20px rgba(0,0,0,.7);object-fit:cover}
+.notes-art .n1{width:66%;aspect-ratio:1.15/1;left:2%;top:10%;transform:rotate(-6deg)}
+.notes-art .n2{width:44%;aspect-ratio:1/1;right:2%;top:0;transform:rotate(7deg)}
+.notes-art .n3{width:50%;aspect-ratio:1.3/1;right:8%;bottom:4%;transform:rotate(-2deg)}
+
+/* contacts / footer */
+.contact-band{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:end;padding-bottom:64px;border-bottom:1px solid var(--line)}
+.contact-list{display:grid;gap:10px}
+.contact-list a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:18px;font-weight:600}
+.contact-list a span{color:var(--cream-muted);font-weight:500;font-size:14px}
+.contact-list a:hover{color:var(--ochre)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding:56px 0 40px}
+.foot h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ochre);margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:8px}
+.foot a{text-decoration:none;color:var(--cream-muted)}
+.foot a:hover{color:var(--paper)}
+.foot .tag{font-family:var(--display);font-style:italic;font-size:26px;line-height:1.2;max-width:22ch;margin-top:14px}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 0 34px;border-top:1px solid var(--line);font-size:13px;color:var(--cream-muted)}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(10,12,9,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--paper);color:var(--paper-ink);z-index:100;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid rgba(28,31,24,.12)}
+.drawer-head h2{font-family:var(--display);font-size:34px;font-weight:700}
+.x{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(28,31,24,.2);background:transparent;font-size:22px;line-height:1}
+.drawer-body{flex:1;overflow:auto;padding:18px 24px}
+.line{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed rgba(28,31,24,.18)}
+.line img{width:58px;height:58px;border-radius:10px;object-fit:cover;background:var(--paper-2)}
+.line b{display:block;font-size:14.5px;line-height:1.25}
+.line small{color:var(--paper-muted);font-size:13px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(28,31,24,.2);background:transparent;font-weight:700}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 6px;font-weight:700}
+.total span:last-child{font-family:var(--display);font-size:34px}
+.form{display:grid;gap:10px;margin-top:16px}
+.form label{font-size:13px;font-weight:700}
+.form input,.form textarea{width:100%;border:1.5px solid rgba(28,31,24,.2);background:#fbf6ea;border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;color:var(--paper-ink)}
+.form input:focus,.form textarea:focus{border-color:var(--paper-ink);outline:none}
+.form .err{color:var(--red-deep);font-size:13px;min-height:18px}
+.drawer-foot{padding:16px 24px 22px;border-top:1px solid rgba(28,31,24,.12);display:grid;gap:10px}
+.drawer-foot .btn{justify-content:center}
+.drawer-foot small{font-size:12.5px;color:var(--paper-muted);text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--paper-ink);color:var(--paper);padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;z-index:120;transition:transform .3s}
+.toast.on{transform:translate(-50%,0)}
+.lightbox{position:fixed;inset:0;z-index:110;background:rgba(10,12,9,.9);display:none;place-items:center;padding:24px}
+.lightbox.on{display:grid}
+.lightbox img{max-height:90vh;border-radius:8px}
+
+/* mobile menu */
+.mnav{position:fixed;inset:0;background:var(--ink);z-index:80;display:flex;flex-direction:column;justify-content:center;padding:40px;gap:8px;transform:translateY(-100%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.mnav.on{transform:none}
+.mnav a{font-family:var(--display);font-size:46px;font-weight:600;text-decoration:none}
+.mnav a:hover{color:var(--red)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .dirs{grid-template-columns:repeat(2,1fr)}
+  .practice{grid-template-columns:60px 1fr;gap:16px 24px}
+  .practice .text,.practice-cta{grid-column:2}
+  .practice-cta{text-align:left;display:flex;align-items:center;gap:18px}
+  .practice-cta .price{margin:0}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:880px){
+  .nav ul,.nav .btn{display:none}
+  .burger{display:grid;place-items:center}
+  .hero{padding-top:110px;min-height:auto}
+  .hero-grid,.about,.prod,.notes,.contact-band,.places{grid-template-columns:1fr}
+  .hero-art{max-width:520px;width:100%;margin:0 auto}
+  .about-photo{position:relative;top:0;max-width:420px}
+  .intro{grid-template-columns:auto 1fr}
+  .intro .btn{grid-column:1/-1;justify-self:start}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .delivery{grid-template-columns:1fr}
+  .prod-points{grid-template-columns:1fr}
+  .collage{max-width:480px;width:100%}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .grid{gap:12px}
+  .card-body{padding:12px 12px 14px}
+  .card h3{font-size:19px}
+  .card .desc{font-size:13px}
+  .price{font-size:22px}
+  .card-foot{flex-direction:column;align-items:stretch}
+  .add{justify-content:center}
+  .dirs{grid-template-columns:1fr 1fr;gap:12px}
+  .dir h3{font-size:22px}.dir p{display:none}
+  .socials{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  .stamp{width:104px;height:104px}.stamp span{font-size:19px}
+  .intro{grid-template-columns:1fr}
+  .avatar{width:84px;height:84px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К основному контенту</a>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#main" aria-label="Мухоморие — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 34C6 18 18 8 32 8s26 10 26 26z" fill="#d23a22"/><circle cx="22" cy="22" r="4" fill="#efe6d2"/><circle cx="38" cy="17" r="3" fill="#efe6d2"/><circle cx="45" cy="28" r="3.5" fill="#efe6d2"/><path d="M24 34h16l-3 24H27z" fill="#efe6d2"/></svg>
+      Мухоморие
+    </a>
+    <nav aria-label="Основное меню">
+      <ul>
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#practices">Церемонии</a></li>
+        <li><a href="#production">Производство</a></li>
+        <li><a href="#notes">Дневник</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-red" href="https://t.me/KamaQQQ" target="_blank" rel="noopener">Написать Каме</a>
+      <button class="cart-btn" id="openCart" aria-label="Корзина">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true" inert>
+  <a href="#catalog">Каталог</a>
+  <a href="#practices">Церемонии</a>
+  <a href="#production">Производство</a>
+  <a href="#notes">Дневник</a>
+  <a href="#contacts">Контакты</a>
+  <a class="btn btn-red" style="margin-top:24px;align-self:flex-start;font-family:var(--body);font-size:16px" href="https://t.me/KamaQQQ" target="_blank" rel="noopener">Написать Каме</a>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="coords rv"><b>Полевой дневник</b> · Владивосток → Вьетнам · грибы, люди, дороги</div>
+      <h1 class="rv">Куда меня <em>занесло?</em></h1>
+      <p class="rv">Доброго времени, искатель! Рад приветствовать тебя в нашей лавке. На просторах интернета легко потеряться, так что рад, что ты сюда заглянул.</p>
+      <div class="hero-ctas rv">
+        <a class="btn btn-red" href="#catalog">Выбрать продукцию <span class="arrow">→</span></a>
+        <a class="btn btn-line" href="#about">Познакомиться со мной</a>
+      </div>
+    </div>
+    <div class="hero-art rv" aria-hidden="true">
+      <div class="cap"></div>
+      <div class="hero-photo"><img src="https://static.tildacdn.com/tila3134-3333-4930-b537-316536313037/Backgr.webp" alt=""></div>
+      <div class="stamp"><span>до встречи на пути!</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Грибы</span><span>Люди</span><span>Путешествия</span><span>Грибы</span><span>Люди</span><span>Путешествия</span>
+    <span>Грибы</span><span>Люди</span><span>Путешествия</span><span>Грибы</span><span>Люди</span><span>Путешествия</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="moss">
+  <div class="wrap">
+    <div class="intro rv">
+      <div class="avatar"><img src="https://static.tildacdn.com/tila3562-6661-4866-a231-623531633033/zametki.webp" alt="Кама"></div>
+      <p><strong>Меня зовут Камил, можно просто Кама.</strong> Мне самому интересна грибная культура — и особенно то, как она помогает нам делать свою жизнь лучше. Если захочешь поговорить о практиках или спросить, что у нас есть в лавке, можешь написать мне в личные сообщения. Всегда подскажу.</p>
+      <a class="btn btn-line" href="https://t.me/KamaQQQ" target="_blank" rel="noopener">Написать мне <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTIONS -->
+<section class="paper spots pad" id="directions">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="entry rv" data-n="№01">Найди своё</div>
+        <h2 class="h2 rv">Большой ассортимент<br><em>на любой вкус</em></h2>
+      </div>
+      <p class="lead rv">Грибная продукция и травяные сборы. Переходи к подробному каталогу и выбери то, что тебе по душе.</p>
+    </div>
+    <div class="dirs">
+      <a class="dir rv" href="#catalog" data-go="Пищевые добавки">
+        <figure><img src="https://static.tildacdn.com/tila3636-3735-4264-a638-393933663363/img1.png" alt="Грибная продукция" loading="lazy"></figure>
+        <h3>Грибная продукция</h3><p>Основное направление нашего производства.</p><div class="go">Смотреть каталог ↗</div>
+      </a>
+      <a class="dir rv" href="#catalog" data-go="Наборы">
+        <figure><img src="https://static.tildacdn.com/tila3861-3639-4538-a238-323864393338/img2.png" alt="Грибные смеси" loading="lazy"></figure>
+        <h3>Грибные смеси</h3><p>Разные форматы и сочетания.</p><div class="go">Смотреть каталог ↗</div>
+      </a>
+      <a class="dir rv" href="#catalog" data-go="Чай">
+        <figure><img src="https://static.tildacdn.com/tila3864-6636-4337-a232-303434386663/noroot.png" alt="Травяные сборы" loading="lazy"></figure>
+        <h3>Травяные сборы</h3><p>Травы и чайные сочетания для неспешных пауз.</p><div class="go">Смотреть каталог ↗</div>
+      </a>
+      <a class="dir rv" href="#catalog" data-go="Больше">
+        <figure><img src="https://static.tildacdn.com/tila3732-3866-4466-b066-663438373062/noroot.png" alt="Новинки" loading="lazy"></figure>
+        <h3>Новинки</h3><p>Новые продукты и небольшие партии проекта.</p><div class="go">Смотреть каталог ↗</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="paper pad" id="catalog" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="entry rv" data-n="№02">Лавка</div>
+        <h2 class="h2 rv">Каталог</h2>
+        <p class="lead rv">Мы с трепетом относимся к каждой позиции нашего каталога, соблюдаем все нормы производства, чтобы вы получили продукт лучшего качества!</p>
+        <div class="perks rv"><span class="perk">Собственное производство</span><span class="perk">Внимание к деталям</span><span class="perk">Многолетний опыт</span></div>
+      </div>
+      <div class="consult rv">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e3a63b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+        <p><b>Каждая покупка сопровождается консультацией</b>по грамотному использованию. Собери заказ в корзине — мы свяжемся с тобой.</p>
+      </div>
+    </div>
+
+    <div class="filters" role="group" aria-label="Категории" id="filters"></div>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="Искать в каталоге" aria-label="Искать в каталоге"></label>
+    <div class="grid" id="grid"></div>
+
+    <div class="cat-links">
+      <a class="btn btn-line" href="https://t.me/muhomorie_mushrooms" target="_blank" rel="noopener">Наш канал со всем самым интересным ↗</a>
+      <a class="btn btn-line" href="https://wa.me/79644487057?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21" target="_blank" rel="noopener">Проконсультируем и примем заказ ↗</a>
+      <a class="btn btn-line" href="https://www.instagram.com/kamamustup" target="_blank" rel="noopener">Мы в Инстаграме ↗</a>
+      <a class="btn btn-line" href="https://www.youtube.com/@KamaQQQ" target="_blank" rel="noopener">Видео-отзывы ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICES -->
+<section class="pad" id="practices">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="entry rv" data-n="№03">Люди и практики</div>
+        <h2 class="h2 rv">Церемонии<br><em>и практики</em></h2>
+      </div>
+      <p class="lead rv">Можно прийти за продуктами, а можно задержаться на чай, разговор или совместную практику.</p>
+    </div>
+
+    <div class="notice rv">
+      <span class="hand">Мы открыты!</span>
+      <p>Теперь все церемонии проводим по адресу — <b>ул. Тигровая, 20а</b>. Увидимся в новой «Точке Камбо» с <b>10:00 до 22:00 ежедневно</b>.</p>
+      <a class="btn" style="background:#fff8ee;color:var(--red-deep)" href="#places">Как добраться →</a>
+    </div>
+
+    <div class="practices">
+      <article class="practice rv">
+        <div class="num">01</div>
+        <div><h3>Йога и дыхательная практика</h3><div class="meta"><span>1,5 часа</span></div></div>
+        <div class="text">
+          <p>Практика включает в себя особые дыхательные упражнения, которые помогают расслабиться, очистить мысли и настроиться на медитативное состояние.</p>
+          <details class="more"><summary>Подробнее</summary>
+            <p>Медитация — это комплекс упражнений, помогающих телу прийти в состояние умиротворения, а также очистить сознание и научиться им управлять. Регулярные правильные практики медитации являются «ментальными тренировками», благодаря которым повышается концентрация внимания, осуществляется вход в ресурсное состояние, вы забудете о тревожности.</p>
+          </details>
+        </div>
+        <div class="practice-cta"><span class="price">1 000 ₽</span><a class="btn btn-red" href="https://t.me/KamaQQQ" target="_blank" rel="noopener">Записаться</a></div>
+      </article>
+
+      <article class="practice rv">
+        <div class="num">02</div>
+        <div><h3>Дыхательная практика и Гвоздестояние</h3><div class="meta"><span>2 часа</span></div></div>
+        <div class="text">
+          <p>Гвоздестояние — древняя йогическая и буддистская практика из Индии, которая подразумевает стояние на специальных дощечках с гвоздями. Целью практики является духовное и физическое оздоровление с восстановлением связи с божественным началом.</p>
+          <details class="more"><summary>Программа</summary>
+            <ol>
+              <li>Теоретическая часть, настройка на практику, дыхательные упражнения для расслабления и введения в медитативное состояние.</li>
+              <li>Практика гвоздестояния, наша поддержка и ведение практики на всём временном промежутке, что вы стоите на доске.</li>
+            </ol>
+            <p>Мы позаботимся о том, чтобы эта практика прошла для вас легко и без вреда для здоровья.</p>
+          </details>
+        </div>
+        <div class="practice-cta"><span class="price">1 500 ₽</span><a class="btn btn-red" href="https://t.me/KamaQQQ" target="_blank" rel="noopener">Записаться</a></div>
+      </article>
+
+      <article class="practice rv">
+        <div class="num">03</div>
+        <div><h3>Церемония Рапэ + Сананга</h3><div class="meta"><span>2 часа</span></div></div>
+        <div class="text">
+          <p><b>Рапэ</b> — растение силы, которое очищает ментальное поле человека и мозг. Погружает ещё в более глубокий транс с помощью исцеления.</p>
+          <p><b>Сананга</b> — растение силы для глаз, проникающее глубоко в покровы головы и открывающее возможность прозрения. Также обладает великой исцеляющей силой и потенциалом для избавления от множества физических, психических, духовных проблем.</p>
+          <details class="more"><summary>Подробнее</summary>
+            <ul>
+              <li><b>Расширение сознания.</b> Церемония рапэ поможет участникам расширить своё сознание и войти в состояние глубокой медитации, что приведёт к более глубокому пониманию себя и мира вокруг.</li>
+              <li><b>Самоисцеление.</b> Многие люди приходят на церемонию рапэ, чтобы найти исцеление от физических или эмоциональных проблем.</li>
+              <li><b>Очищение.</b> Ритуал может помочь участникам очистить свои тела и души от негативной энергии, что обязательно приводит к чувству лёгкости и освобождения.</li>
+              <li><b>Укрепление связей.</b> Раскрыть новые грани своей духовности, укрепить связь с природой и обществом, а также получить вдохновение для дальнейшего развития.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="practice-cta"><span class="price">1 500 ₽</span><a class="btn btn-red" href="https://t.me/KamaQQQ" target="_blank" rel="noopener">Записаться</a></div>
+      </article>
+
+      <article class="practice rv">
+        <div class="num">04</div>
+        <div><h3>Церемония Камбо (Рапэ + Сананга)</h3><div class="meta"><span>Точка Камбо</span></div></div>
+        <div class="text"><p>Инструмент для снятия эмоциональных блокировок, помогающий преодолевать препятствия, негативное мышление и давние привычки.</p></div>
+        <div class="practice-cta"><span class="price">5 000 ₽</span><a class="btn btn-red" href="https://t.me/KamaQQQ" target="_blank" rel="noopener">Записаться</a></div>
+      </article>
+
+      <article class="practice rv">
+        <div class="num">05</div>
+        <div><h3>Лепка</h3><div class="meta"><span>2–3 часа</span></div></div>
+        <div class="text"><p>Спокойная практика руками в пространстве на Тигровой, 20а.</p></div>
+        <div class="practice-cta"><span class="price">1 500 ₽</span><a class="btn btn-red" href="https://t.me/KamaQQQ" target="_blank" rel="noopener">Записаться</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="paper spots pad" id="about">
+  <div class="wrap about">
+    <div class="about-photo rv">
+      <div class="polaroid">
+        <img src="https://static.tildacdn.com/tila3562-6661-4866-a231-623531633033/zametki.webp" alt="Кама в путешествии" loading="lazy">
+        <span class="hand">Кама, где-то на пути</span>
+      </div>
+      <div class="tags"><span>мотокросс</span><span>лепка</span><span>бокс</span><span>шитьё</span><span>отливка</span><span>резьба по дереву</span><span>шелкография</span></div>
+    </div>
+    <div>
+      <div class="entry rv" data-n="№04">Давай знакомиться</div>
+      <h2 class="h2 rv">Мне всегда интересно<br><em>пробовать новое</em></h2>
+      <div class="about-text clamp" id="aboutText">
+        <p>В разное время я увлекался мотокроссом, лепкой, боксом, шитьём, отливкой, резьбой по дереву, шелкографией. Из того же любопытства я однажды попробовал грибы.</p>
+        <p>Меня поразило, как по-другому я стал воспринимать себя и всё вокруг. В том, что раньше казалось проблемой, я начал видеть задачу. Вопрос уже звучал иначе. Что я могу с этим сделать? Постепенно я стал знакомиться со своими страхами, с тёмными сторонами своего характера. Начал замечать, где раз за разом поступаю по привычке, даже когда давно хочу поступить иначе. С этим я работаю и по сей день — в практиках.</p>
+        <p>Тот опыт оставил во мне тёплый след. То, что я тогда понял о себе, до сих пор служит мне компасом по жизни.</p>
+        <div class="quote">Мне близка мысль, что разными дорогами мы идём к одному — к счастью.</div>
+        <p>Для меня это свобода — чувствовать, что мне хватает малого и самому решать, как поступить.</p>
+        <p>За рулём мотоцикла я ощущаю себя живее. Для меня это медитация в движении. Сейчас я еду по Вьетнаму, создаю контент, знакомлюсь с местными традициями. Какие-то места запоминаются за то, чему они меня научили. А иногда больше всего запоминается разговор. Человек рассказывает о своей жизни, ты — о своей, и вдруг слышишь в собственных словах то, чего раньше за собой не замечал. В этом смысле разговор становится твоим зеркалом.</p>
+        <p>Я часть команды «Мухоморие». Мы создаём грибные продукты и пространство, где можно встретиться и поговорить о своём опыте. Мне важно и самому участвовать в таких разговорах. Есть вещи, которые я впервые сумел выразить словами только потому, что рядом оказался собеседник.</p>
+      </div>
+      <button class="btn btn-line" id="readMore" aria-expanded="false" style="margin-top:8px">Читать дальше</button>
+      <div class="sign">
+        <span class="hand">До встречи где-нибудь на пути!</span>
+        <a class="btn btn-red" href="#notes">Мой дневник ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTION -->
+<section class="moss pad" id="production">
+  <div class="wrap prod">
+    <div class="collage rv" aria-hidden="true">
+      <img class="c3" src="https://static.tildacdn.com/tila3366-6261-4533-a236-376463316163/image_15.png" alt="" loading="lazy">
+      <img class="c2" src="https://static.tildacdn.com/tila3935-6263-4831-b166-643534663365/image_14.png" alt="" loading="lazy">
+      <img class="c1" src="https://static.tildacdn.com/tila3865-6366-4366-b736-633535363936/image_13.png" alt="" loading="lazy">
+    </div>
+    <div>
+      <div class="entry rv" data-n="№05">От процесса к продукту</div>
+      <h2 class="h2 rv">Знаем, что стоит<br><em>за каждой баночкой</em></h2>
+      <p class="lead rv">Для нас производство — не безликая линия. Это люди, внимание к деталям, работа с сырьём и постоянное желание делать всё аккуратно. Здесь можно будет заглянуть за кулисы и познакомиться с командой.</p>
+      <div class="prod-points rv">
+        <div><b>Люди</b><span>Команда «Мухоморие» — от сбора до баночки</span></div>
+        <div><b>Детали</b><span>Внимание к каждой позиции каталога</span></div>
+        <div><b>Сырьё</b><span>Аккуратная работа с тем, что даёт лес</span></div>
+      </div>
+      <div class="cert rv" id="cert">
+        <button id="certBtn" aria-label="Открыть сертификат"><img src="https://static.tildacdn.com/tild3532-3066-4962-b265-373764383535/2023-01-11_002-scale.jpg" alt="Сертификат" loading="lazy"></button>
+        <p><b>Сертификация</b>Нажми, чтобы посмотреть документ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLACES -->
+<section class="paper pad" id="places">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="entry rv" data-n="№06">Заходи в гости</div>
+        <h2 class="h2 rv">Два пространства.<br><em>Много поводов встретиться.</em></h2>
+      </div>
+      <p class="lead rv">Можно прийти за продуктами, а можно задержаться на чай, разговор или совместную практику. Оба места — во Владивостоке.</p>
+    </div>
+    <div class="places">
+      <article class="place rv">
+        <figure><img src="https://static.tildacdn.com/tila3132-3331-4332-b033-336632366433/image_23.jpg" alt="Шаманская лавка на Лесной, 16" loading="lazy"><span class="pin">Продукты и знакомство</span></figure>
+        <div class="place-body">
+          <h3>Лесная, 16<small>Шаманская лавка · г. Владивосток</small></h3>
+          <p>Место, где можно посмотреть продукцию, задать вопросы и выбрать то, что тебе подходит.</p>
+          <dl class="hours"><dt>Пн — Пт</dt><dd>10:00 – 22:00</dd><dt>Сб — Вс</dt><dd>10:00 – 22:00</dd><dt></dt><dd style="color:var(--paper-muted);font-size:13px">по дальневосточному времени</dd></dl>
+          <div class="btns">
+            <a class="btn btn-red" href="https://yandex.ru/maps/?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9B%D0%B5%D1%81%D0%BD%D0%B0%D1%8F%2C%2016" target="_blank" rel="noopener">Как нас найти →</a>
+          </div>
+        </div>
+      </article>
+      <article class="place rv">
+        <figure><img src="https://static.tildacdn.com/tila6165-6565-4663-a137-663330643033/noroot.png" alt="Точка Камбо на Тигровой, 20а" loading="lazy"><span class="pin">Люди и практики</span></figure>
+        <div class="place-body">
+          <h3>Тигровая, 20а<small>Точка Камбо · г. Владивосток</small></h3>
+          <p>Чайные встречи, дыхательные практики, события и простое человеческое общение.</p>
+          <dl class="hours"><dt>Ежедневно</dt><dd>10:00 – 22:00</dd><dt></dt><dd style="color:var(--paper-muted);font-size:13px">по дальневосточному времени</dd></dl>
+          <div class="btns">
+            <a class="btn btn-red" href="#practices">Ближайшие встречи →</a>
+            <a class="btn btn-line" href="https://yandex.ru/maps/?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA%2C%20%D1%83%D0%BB.%20%D0%A2%D0%B8%D0%B3%D1%80%D0%BE%D0%B2%D0%B0%D1%8F%2C%2020%D0%B0" target="_blank" rel="noopener">На карте</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="delivery" id="delivery">
+      <div class="rv"><b>Доставка по СНГ</b><span>Быстро отправляем заказы по всему СНГ.</span></div>
+      <div class="rv"><b>Самовывоз в СПб</b><span>Самовывоз в тот же день в Санкт-Петербурге.</span></div>
+      <div class="rv"><b>Курс от 500 ₽</b><span>Курс Мухомора Красного и Пантерного — от 500 рублей.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section class="pad" id="notes">
+  <div class="wrap notes">
+    <div>
+      <div class="entry rv" data-n="№07">Полевые заметки</div>
+      <h2 class="h2 rv">Наш путь, люди<br><em>и маленькие открытия</em></h2>
+      <p class="lead rv">Истории из Вьетнама и других мест, фотографии, короткие видео и наблюдения по пути. Заглядывай в мой дневник и группу MANJURY — там жизнь проекта за пределами сайта.</p>
+      <div class="socials">
+        <a class="social rv" href="https://www.instagram.com/kamamustup" target="_blank" rel="noopener"><span>Instagram<small>@kamamustup</small></span>↗</a>
+        <a class="social rv" href="https://t.me/KamaQQQ" target="_blank" rel="noopener"><span>Telegram<small>@KamaQQQ</small></span>↗</a>
+        <a class="social rv" href="https://t.me/mycelium_muhomorie" target="_blank" rel="noopener"><span>MANJURY<small>группа проекта</small></span>↗</a>
+        <a class="social rv" href="https://www.youtube.com/@KamaQQQ" target="_blank" rel="noopener"><span>Видео<small>YouTube @KamaQQQ</small></span>↗</a>
+      </div>
+    </div>
+    <div class="notes-art rv" aria-hidden="true">
+      <img class="n1" src="https://static.tildacdn.com/tila3830-3335-4365-b430-306161323465/image_21.jpg" alt="" loading="lazy">
+      <img class="n2" src="https://static.tildacdn.com/tila6338-3430-4735-b934-316135633233/noroot.png" alt="" loading="lazy">
+      <img class="n3" src="https://static.tildacdn.com/tila6637-3166-4833-b434-303064656638/noroot.png" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- CONTACTS / FOOTER -->
+<footer class="moss" id="contacts" style="padding-top:clamp(80px,10vw,120px)">
+  <div class="wrap">
+    <div class="contact-band">
+      <div>
+        <div class="entry" data-n="№08">На связи</div>
+        <h2 class="h2">Есть вопросы?<br><em>Пиши — подскажем.</em></h2>
+        <p class="lead">Наш менеджер свяжется с вами в ближайшее время и проконсультирует по любой теме и продукту.</p>
+      </div>
+      <div class="contact-list">
+        <a href="tel:+79644487057">+7 (964) 448-70-57 <span>Телефон</span></a>
+        <a href="https://wa.me/79644487057?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21" target="_blank" rel="noopener">WhatsApp <span>заказы и консультации</span></a>
+        <a href="https://t.me/KamaQQQ" target="_blank" rel="noopener">Telegram @KamaQQQ <span>лично Каме</span></a>
+        <a href="https://t.me/muhomorie_mushrooms" target="_blank" rel="noopener">Telegram-лавка <span>@muhomorie_mushrooms</span></a>
+      </div>
+    </div>
+    <div class="foot">
+      <div>
+        <a class="logo" href="#main"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 34C6 18 18 8 32 8s26 10 26 26z" fill="#d23a22"/><circle cx="22" cy="22" r="4" fill="#efe6d2"/><circle cx="38" cy="17" r="3" fill="#efe6d2"/><circle cx="45" cy="28" r="3.5" fill="#efe6d2"/><path d="M24 34h16l-3 24H27z" fill="#efe6d2"/></svg>Мухоморие</a>
+        <p class="tag">Грибное дело, путешествия и пространство, где всегда найдётся место для встречи.</p>
+      </div>
+      <div><h4>На связи</h4><ul>
+        <li><a href="https://www.youtube.com/@KamaQQQ" target="_blank" rel="noopener">Отзывы</a></li>
+        <li><a href="#cert">Сертификация</a></li>
+        <li><a href="#delivery">Доставка и оплата</a></li>
+        <li><a href="https://t.me/muhomorie_mushrooms" target="_blank" rel="noopener">Блог ↗</a></li>
+      </ul></div>
+      <div><h4>Исследуй</h4><ul>
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#production">Производство</a></li>
+        <li><a href="#about">О проекте</a></li>
+        <li><a href="#notes">Дневник</a></li>
+      </ul></div>
+      <div><h4>Приходи</h4><ul>
+        <li><a href="#places">Магазин и пространство</a></li>
+        <li><a href="#practices">Встречи и практики</a></li>
+        <li><a href="#places">Адреса</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <span>© <span id="yr"></span> Мухоморие · Владивосток</span>
+      <span>Продукция не является лекарственным средством.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Корзина" aria-hidden="true" inert>
+  <div class="drawer-head"><h2>Корзина</h2><button class="x" id="closeCart" aria-label="Закрыть">×</button></div>
+  <div class="drawer-body">
+    <div id="lines"></div>
+    <div class="total" id="totalRow"><span>Итого</span><span id="total">0 ₽</span></div>
+    <form class="form" id="orderForm" novalidate>
+      <label for="f-name">Ваше ФИО *</label><input id="f-name" autocomplete="name" required>
+      <label for="f-phone">Ваш номер телефона *</label><input id="f-phone" type="tel" autocomplete="tel" required>
+      <label for="f-addr">Адрес и почтовый индекс для доставки</label><textarea id="f-addr" rows="2" autocomplete="street-address"></textarea>
+      <label for="f-mail">Ваш e-mail</label><input id="f-mail" type="email" autocomplete="email">
+      <div class="err" id="err" role="alert"></div>
+    </form>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn btn-red" id="sendWa">Отправить заказ в WhatsApp</button>
+    <button class="btn btn-line" id="sendTg" style="color:var(--paper-ink);border-color:rgba(28,31,24,.25)">Скопировать и открыть Telegram</button>
+    <small>Каждая покупка сопровождается консультацией по грамотному использованию</small>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<div class="lightbox" id="lightbox"><img src="https://static.tildacdn.com/tild3532-3066-4962-b265-373764383535/2023-01-11_002-scale.jpg" alt="Сертификат"></div>
+
+<script>
+const CDN = "https://static.tildacdn.com/";
+const P = [
+  {t:"Красный Мухомор в Капсулах 65шт", p:1700, c:"Пищевые добавки", d:"65/130 капсул (по 0,6 г в каждой)", i:"stor3736-6562-4561-b638-323337343834/93846299.jpg"},
+  {t:"Пантерный Мухомор в Капсулах 65шт", p:3800, c:"Пищевые добавки", d:"65/130 капсул (по 0,6 г в каждой)", i:"stor3566-3363-4362-b663-653735363861/61525018.jpg"},
+  {t:"Ежовик Гребенчатый в Капсулах 120шт", p:900, c:"Пищевые добавки", d:"120 капсул (по 0,6 г в каждой)", i:"stor6339-6636-4439-a238-396461366561/47749766.jpg"},
+  {t:"Набор «Красный Мухомор и Ежовик Гребенчатый»", p:2400, c:"Наборы", d:"Полноценный месячный курс.\nСостав: Красный Мухомор в капсулах 65шт, Ежовик Гребенчатый в капсулах 120шт", i:"stor6334-3139-4463-b335-333265333332/30803513.jpg"},
+  {t:"Набор «Пантерный Мухомор и Ежовик Гребенчатый»", p:4500, c:"Наборы", d:"Полноценный месячный курс.\nСостав: Пантерный Мухомор в капсулах 65шт, Ежовик Гребенчатый в капсулах 120шт", i:"stor6364-3361-4235-b461-666166323931/53236415.jpg"},
+  {t:"Набор: Пантерный Мухомор, Красный Мухомор и Ежовик Гребенчатый", p:6100, c:"Наборы", d:"Усиленный месячный курс.\nСостав: Пантерный Мухомор в капсулах 65шт, Красный Мухомор в капсулах 65шт, Ежовик Гребенчатый в капсулах 120шт", i:"stor3466-6165-4038-a335-333933646538/30504843.jpg"},
+  {t:"Набор «Красный Мухомор и Пантерный Мухомор»", p:5300, c:"Наборы", d:"Состав: Красный Мухомор в капсулах 65шт, Пантерный Мухомор в капсулах 65шт", i:"stor6237-6435-4361-b162-313961323230/81368323.jpg"},
+  {t:"Комплекс «Энергетик» в Капсулах 100шт", p:2500, c:"Пищевые добавки", d:"100 капсул (месячный курс)", i:"stor6239-3664-4234-b465-616430636239/53668280.jpg"},
+  {t:"Красный Мухомор (раскрытые шляпки)", p:400, c:"Пищевые добавки", d:"Сушёные шляпки (сбор 2025)", i:"stor3463-3336-4330-b931-333431633733/51485950.jpg"},
+  {t:"Красный Мухомор (нераскрытые шляпки)", p:480, c:"Пищевые добавки", d:"Нераскрытые шляпки с большим содержанием полезных веществ (сбор 2025)", i:"stor6232-3135-4763-a432-653463333933/56136293.jpg"},
+  {t:"Пантерный Мухомор (раскрытые шляпки)", p:1000, c:"Пищевые добавки", d:"Сушёные шляпки (сбор 2025)", i:"stor3637-3631-4365-b833-356661653537/52645726.jpg"},
+  {t:"Молотый Мухомор", p:2000, c:"Пищевые добавки", d:"Красный или Пантерный", i:"stor3034-6561-4532-a563-396161383639/67780413.png"},
+  {t:"Ежовик Гребенчатый Зерномицелий", p:600, c:"Пищевые добавки", d:"Зерномицелий в молотом виде", i:"stor6338-6164-4233-b837-303434303931/41765601.jpg"},
+  {t:"Кордицепс Милитарис (Военный)", p:1450, c:"Пищевые добавки", d:"100 капсул (по 0,6 г в каждой)", i:"stor3261-3635-4537-a539-316564623062/19929277.png"},
+  {t:"Траметес Разноцветный", p:900, c:"Пищевые добавки", d:"100 капсул (по 0,6 г в каждой)", i:"stor3337-6264-4663-a132-613365373035/26375849.jpg"},
+  {t:"Гриб Лисичка в Капсулах 100шт", p:900, c:"Пищевые добавки", d:"100 капсул", i:"stor3738-3066-4032-a535-626662306635/21119388.jpg"},
+  {t:"Лисички", p:350, c:"Пищевые добавки", d:"Отличаются нежным мясистым вкусом и ароматом", i:"stor6362-3061-4236-b662-313861313634/57386386.png"},
+  {t:"Гамма-аминомасляная кислота", p:800, c:"Пищевые добавки", d:"«ГАМК» — инновационный продукт, созданный для повышения энергии и улучшения памяти", i:"stor3161-3863-4266-b234-393735383166/17768590.png"},
+  {t:"Themra", p:800, c:"Пищевые добавки", d:"Эпимедиумная паста 240 г", i:"stor6232-3666-4037-b531-303731313030/81440070.jpg"},
+  {t:"Чага Берёзовая", p:150, c:"Чай", d:"Природный дар из глубин леса, известный своими антиоксидантными и другими полезными свойствами", i:"stor3265-6661-4865-b330-363930396239/87576466.png"},
+  {t:"Чай Саган-Дайля", p:400, c:"Чай", d:"Тонизирующий чай, выводит шлаки, снимает стресс и боль", i:"stor6134-3739-4965-b630-306237663161/37154688.png"},
+  {t:"Рапэ в ассортименте", p:1250, c:"Рапэ", d:"Смесь обработанных определённым образом целебных трав", i:"stor6437-3666-4833-b666-373432623639/48996483.jpg"},
+  {t:"Трубочка Курипи", p:1000, c:"Рапэ", d:"Для самостоятельного вдувания Рапэ", i:"stor3732-3064-4536-a363-653336636430/98684035.png"},
+  {t:"Мерная ложечка для Рапэ", p:100, c:"Рапэ", d:"Вмещает ~0,15 г", i:"stor3731-6332-4333-a438-303038376535/85168436.png"},
+  {t:"Глазные капли Сананга", p:1000, c:"Больше", d:"5 мл (300–350 капель)", i:"stor3532-3631-4534-b263-613462373066/13088938.jpg"},
+  {t:"Дощечка Камбо", p:6000, c:"Больше", d:"Дощечки на 50/100 точек", i:"stor3330-3536-4966-a263-376132646633/71144690.png"},
+  {t:"Доски Садху «Clear Your Mind»", p:6000, c:"Доски садху", d:"Статические, с шагом гвоздей 6/8/10/12/14 мм", i:"stor3066-3561-4738-b366-333230343239/93168061.jpg"},
+  {t:"Доски Садху «Shaman»", p:3000, c:"Доски садху", d:"Для более опытных, с гвоздями из кованой стали", i:"stor3364-6339-4739-b631-376131333362/27234441.jpg"},
+  {t:"Масло Мациса", p:800, c:"Масло", d:"Один из сильнейших легальных энтеогенов", i:"stor3133-3032-4730-b539-333836613330/43682279.png"},
+  {t:"Ароматические палочки Пало Санто", p:150, c:"Благовония", d:"Обладают неповторимым ароматом, который помогает расслабиться, снять стресс и создать ощущение покоя", i:"stor3833-6663-4239-a531-386431333133/13704614.jpg"},
+  {t:"Калифорнийский Белый Шалфей", p:400, c:"Благовония", d:"Премиальные вязанки для окуривания", i:"stor3637-6233-4133-b664-373038333562/42242493.jpg"},
+  {t:"Калифорнийский белый шалфей + смола «Кровь Дракона»", p:500, c:"Благовония", d:"Союз белого шалфея и крови дракона в обрядовой форме скрутки для окуривания. Длина 11 см, 1 пучок в упаковке.", i:"stor6462-6539-4535-b865-663631323235/97568300.jpg",
+   x:"Состав: калифорнийский белый шалфей, тропическая растительная смола «кровь дракона», нетоксичные нити (органический хлопок, конопляная нить).\nСтрана производителя: США, штат Калифорния.\nРазмеры: длина 11 см. Комплектация: 1 пучок в упаковке.\n\nСоюз белого шалфея и крови дракона в обрядовой форме скрутки для окуривания. Идеален для тех, кто стремится к освобождению, личной силе и совершенству, ищет сильное благовоние со светлой энергией для практик самопознания, работы над собой, развития способностей, окуривания дома с целью преодолеть личные и семейные трудности.\n\nБелый шалфей — одно из наиболее традиционных благовоний на планете, но нашим практикам это исключительное растение стало доступно недавно. Ведьмы и язычники, энерготерапевты и целители, медиумы и экстрасенсы по ту сторону Атлантики уже давно обрели в этом индейском курении главного помощника. Теперь и вы можете испытать его силу. Сегодня доступны не только классические скрутки из белого шалфея, но и комбинации с другими ароматическими ингредиентами Нового Света — лавандовым шалфеем, древесиной пало санто, «святой травой», «кровью дракона». Дым белого шалфея можно использовать в практической магии и различных церемониях, для повседневной защиты от зла и поддержания магической чистоты, для улучшения эмоционального состояния. Считается, что аромат индейского шалфея освобождает ум от влияния бытовых проблем и негативных переживаний, открывает человека для знакомства с собой, светлой стороной мира, мистическими чудесами. Это одно из лучших средств подготовки к ритуальной работе, медитациям, энергетическим сеансам.\n\nКровь дракона, которой пропитаны листья в этой скрутке, усиливает магические свойства шалфея. За таинственным названием скрывается смола южноамериканского дерева с красным душистым соком, из него получают тёмную, как кровь, смолу с ароматическими и лечебными свойствами. Неповторимый запах драконьего дерева прекрасно сочетается с белым шалфеем, согревает его прохладное звучание, делает более древесным, пряным, осенним. Кровь дракона также увеличивает очищающие и защитные качества калифорнийского шалфея."},
+  {t:"Йерба Санта", p:450, c:"Благовония", d:"«Святая трава» из Калифорнии. Связка 11 см, средний вес 25 г, многоразовое применение.", i:"stor3834-3032-4664-b961-646539376462/60380060.jpg",
+   x:"Йерба Санта — в переводе с испанского «святая трава» — это сладко пахнущее растение, оно получило своё общее название от испанских монахов, которые были впечатлены его целебными свойствами. Веками использовалось для лечения различных заболеваний, таких как бронхит, простуда, кашель, диарея и боли в животе. Испанцы узнали о его лекарственной ценности от коренных американцев, которые готовили настой йерба санта. Трава, также известная как медвежья травка, камедь кустарника и горный бальзам, до сих пор в основном используется для восстановления дыхания, от острой астмы, простуды или кашля. Йерба Санта также оказалась эффективной для ряда симптомов, включая желудочно-кишечные расстройства. При наружном использовании от ушибов, укусов комаров или растяжений йерба санта может применяться в качестве припарки. Трава также используется в качестве тонизирующего средства, чтобы очистить кровь, тонизировать нервную систему, стимулировать ум и контролировать аппетит. Также считается, что она усиливает действие других трав при использовании в комбинации. Йерба Санта растёт в диких условиях только в определённых районах Калифорнии и Северной Мексики — настоящее сокровище региона. Аромат приятный как у самого растения, так и у дыма, чистый и не едкий, легко дышать даже при астме, полными лёгкими. Создаёт очень нежную и спокойную энергию в доме.\n\n— размер одной связки 11 см\n— средний вес: 25 грамм\n— мы используем только нетоксичные нити, такие как органический хлопок и конопляная нить\n— многоразовое применение\n— место происхождения: Калифорния"},
+  {t:"Диджериду ручной работы", p:30000, c:"Музыкальные инструменты", d:"Музыкальный инструмент ручной работы", i:"stor3434-3132-4239-a530-313339636636/99837481.jpg"}
+];
+const CATS = ["Все","Пищевые добавки","Наборы","Рапэ","Чай","Благовония","Доски садху","Масло","Музыкальные инструменты","Больше"];
+const fmt = n => n.toLocaleString("ru-RU").replace(/\u00a0/g," ") + " ₽";
+const esc = s => s.replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+let cat = "Все", query = "";
+const cart = new Map();
+
+const $ = s => document.querySelector(s);
+const filters = $("#filters"), grid = $("#grid");
+
+filters.innerHTML = CATS.map(c => `<button class="filter" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
+filters.addEventListener("click", e => { const b = e.target.closest(".filter"); if (b) setCat(b.dataset.c); });
+function setCat(c){ cat = c; filters.querySelectorAll(".filter").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c)); render(); }
+$("#q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); render(); });
+document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", () => setCat(a.dataset.go)));
+
+function render(){
+  const list = P.map((p,idx)=>({...p,idx})).filter(p => (cat==="Все"||p.c===cat) && (!query || (p.t+" "+p.d).toLowerCase().includes(query)));
+  grid.innerHTML = list.length ? list.map(p => `
+    <article class="card">
+      <figure><img src="${CDN+p.i}" alt="${esc(p.t)}" loading="lazy"></figure>
+      <div class="card-body">
+        <div class="cat">${p.c}</div>
+        <h3>${esc(p.t)}</h3>
+        <p class="desc">${esc(p.d)}</p>
+        ${p.x ? `<details><summary>Подробнее</summary><p>${esc(p.x)}</p></details>` : ""}
+        <div class="card-foot"><span class="price">${fmt(p.p)}</span><button class="add${cart.has(p.idx)?" done":""}" data-i="${p.idx}">${cart.has(p.idx)?"В корзине ✓":"+ В корзину"}</button></div>
+      </div>
+    </article>`).join("") : `<p class="empty">Ничего не нашлось. Попробуй другой запрос или напиши нам — подскажем.</p>`;
+}
+grid.addEventListener("click", e => {
+  const b = e.target.closest(".add"); if (!b) return;
+  const i = +b.dataset.i; cart.set(i, (cart.get(i)||0) + 1);
+  b.classList.add("done"); b.textContent = "В корзине ✓";
+  updateCart(); toast("Добавлено: " + P[i].t);
+});
+
+function updateCart(){
+  let n = 0, sum = 0;
+  cart.forEach((q,i) => { n += q; sum += q * P[i].p; });
+  const cc = $("#cartCount"); cc.textContent = n; cc.classList.toggle("on", n > 0);
+  $("#total").textContent = fmt(sum);
+  $("#lines").innerHTML = n ? [...cart].map(([i,q]) => `
+    <div class="line"><img src="${CDN+P[i].i}" alt=""><div><b>${esc(P[i].t)}</b><small>${fmt(P[i].p)} × ${q}</small></div>
+    <div class="qty"><button data-d="-1" data-i="${i}" aria-label="Меньше">−</button><span>${q}</span><button data-d="1" data-i="${i}" aria-label="Больше">+</button></div></div>`).join("")
+    : `<p style="color:var(--paper-muted);padding:20px 0">Корзина пока пуста. Загляни в <a href="#catalog" onclick="closeCart()">каталог</a>.</p>`;
+  $("#totalRow").style.display = n ? "" : "none";
+}
+$("#lines").addEventListener("click", e => {
+  const b = e.target.closest("button[data-d]"); if (!b) return;
+  const i = +b.dataset.i, q = (cart.get(i)||0) + +b.dataset.d;
+  q > 0 ? cart.set(i,q) : cart.delete(i);
+  updateCart(); render();
+});
+
+const drawer = $("#drawer"), overlay = $("#overlay");
+function openCart(){ drawer.classList.add("on"); overlay.classList.add("on"); drawer.setAttribute("aria-hidden","false"); drawer.inert=false; $("#closeCart").focus(); }
+function closeCart(){ drawer.classList.remove("on"); overlay.classList.remove("on"); drawer.setAttribute("aria-hidden","true"); drawer.inert=true; }
+$("#openCart").onclick = openCart; $("#closeCart").onclick = closeCart; overlay.onclick = closeCart;
+document.addEventListener("keydown", e => { if (e.key === "Escape"){ closeCart(); $("#lightbox").classList.remove("on"); toggleMenu(false); } });
+
+function orderText(){
+  const name = $("#f-name").value.trim(), phone = $("#f-phone").value.trim();
+  if (!cart.size){ $("#err").textContent = "Добавьте хотя бы один товар."; return null; }
+  if (!name || !phone){ $("#err").textContent = "Заполните ФИО и номер телефона."; return null; }
+  $("#err").textContent = "";
+  let sum = 0;
+  const lines = [...cart].map(([i,q]) => { sum += q*P[i].p; return `• ${P[i].t} × ${q} — ${fmt(q*P[i].p)}`; });
+  const addr = $("#f-addr").value.trim(), mail = $("#f-mail").value.trim();
+  return ["Здравствуйте! Хочу оформить заказ:", ...lines, `Итого: ${fmt(sum)}`, "", `ФИО: ${name}`, `Телефон: ${phone}`, addr && `Адрес и индекс: ${addr}`, mail && `E-mail: ${mail}`].filter(Boolean).join("\n");
+}
+$("#sendWa").onclick = () => { const t = orderText(); if (t) window.open("https://wa.me/79644487057?text=" + encodeURIComponent(t), "_blank", "noopener"); };
+$("#sendTg").onclick = async () => {
+  const t = orderText(); if (!t) return;
+  try { await navigator.clipboard.writeText(t); toast("Заказ скопирован — вставьте его в чат"); } catch(e) { toast("Не удалось скопировать — отправьте список вручную"); }
+  window.open("https://t.me/KamaQQQ", "_blank", "noopener");
+};
+
+let tt; function toast(m){ const el = $("#toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(()=>el.classList.remove("on"), 2400); }
+
+// about
+$("#readMore").onclick = e => { const o = $("#aboutText").classList.toggle("open"); e.currentTarget.textContent = o ? "Свернуть" : "Читать дальше"; e.currentTarget.setAttribute("aria-expanded", o); };
+// cert
+$("#certBtn").onclick = () => $("#lightbox").classList.add("on");
+$("#lightbox").onclick = () => $("#lightbox").classList.remove("on");
+// menu
+const mnav = $("#mnav"), burger = $("#burger");
+function toggleMenu(on){ mnav.classList.toggle("on", on); burger.setAttribute("aria-expanded", on); mnav.setAttribute("aria-hidden", !on); mnav.inert=!on; }
+burger.onclick = () => toggleMenu(!mnav.classList.contains("on"));
+mnav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => toggleMenu(false)));
+// header
+const hdr = $("header"); const onScroll = () => hdr.classList.toggle("scrolled", scrollY > 30); addEventListener("scroll", onScroll, {passive:true}); onScroll();
+// reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+$("#yr").textContent = new Date().getFullYear();
+
+render(); updateCart();
+</script>
+</body>
+</html>

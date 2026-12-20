@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 34C6 18 18 8 32 8s26 10 26 26z' fill='%23d23a22'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%23efe6d2'/%3E%3Ccircle cx='38' cy='17' r='3' fill='%23efe6d2'/%3E%3Ccircle cx='45' cy='28' r='3.5' fill='%23efe6d2'/%3E%3Cpath d='M24 34h16l-3 24H27z' fill='%23efe6d2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Press+Start+2P&family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#10130e; --moss:#1a2317; --moss-2:#243020; --line:rgba(239,230,210,.14);
@@ -277,6 +277,47 @@ section{position:relative}
 .foot .tag{font-family:var(--display);font-style:italic;font-size:26px;line-height:1.2;max-width:22ch;margin-top:14px}
 .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 0 34px;border-top:1px solid var(--line);font-size:13px;color:var(--cream-muted)}
 
+
+/* intro */
+html.intro-on,html.intro-on body{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:500;cursor:pointer;transition:opacity .4s}
+#intro canvas{position:absolute;inset:0;image-rendering:pixelated}
+#intro.gone{opacity:0;pointer-events:none}
+.intro-tag{position:absolute;left:0;right:0;font-family:"Press Start 2P",monospace;font-size:clamp(8px,1vw,11px);letter-spacing:.22em;color:var(--ochre);text-align:center;opacity:0;transition:opacity .5s}
+.intro-tag.on{opacity:1}
+.intro-skip{position:absolute;right:20px;bottom:20px;font-family:"Press Start 2P",monospace;font-size:10px;color:var(--cream-muted);background:none;border:1px solid var(--line);padding:10px 14px;border-radius:6px}
+.intro-skip:hover{color:var(--paper);border-color:var(--paper)}
+
+/* kingdom map */
+.map-card{background:#f3ead6;border-radius:22px;padding:14px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.map-scroll{overflow-x:auto;border-radius:14px;-webkit-overflow-scrolling:touch}
+.map{display:block;width:100%;min-width:820px;height:auto;border-radius:14px}
+.map .region path{fill-opacity:.82;cursor:pointer;transition:fill-opacity .25s,stroke-width .25s}
+.map .region:hover path,.map .region:focus path{fill-opacity:1;stroke:#d23a22;stroke-width:4;stroke-dasharray:6 6}
+.map a:focus{outline:none}
+.m-label{font-family:var(--display);font-style:italic;font-weight:700;font-size:28px;fill:#3a2c14;text-anchor:middle;paint-order:stroke;stroke:#f3ead6;stroke-width:5px;stroke-linejoin:round}
+.m-sub{font-family:var(--hand);font-size:21px;font-weight:700;fill:#a52914;text-anchor:middle;paint-order:stroke;stroke:#f3ead6;stroke-width:4px}
+.m-sea{font-family:var(--display);font-style:italic;font-weight:600;font-size:34px;fill:#4f6a66;text-anchor:middle;letter-spacing:.08em}
+.m-label.sm,.m-sea.sm{font-size:20px}
+.m-sea.sm{text-anchor:start}
+.m-city{font-family:var(--display);font-weight:700;font-size:28px;fill:#3a2c14;paint-order:stroke;stroke:#f3ead6;stroke-width:5px}
+.m-small{font-family:var(--body);font-size:12.5px;font-weight:700;fill:#5b4320;letter-spacing:.04em;paint-order:stroke;stroke:#f3ead6;stroke-width:3px}
+.m-small.b{font-size:14px}
+.m-title{font-family:var(--display);font-weight:700;font-size:23px;fill:#3a2c14}
+.m-btn{font-family:var(--body);font-weight:800;font-size:14px;fill:#fff8ee}
+.route{animation:dash 40s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-600}}
+@media (prefers-reduced-motion:reduce){.route{animation:none}}
+.map-hint{font-family:var(--hand);font-size:22px;color:var(--red-deep);text-align:center;padding:10px 0 2px}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.leg{display:block;text-decoration:none;padding:18px 20px;border-radius:14px;border:1px solid var(--line);transition:background .2s,border-color .2s}
+.leg b{display:block;font-family:var(--display);font-size:25px;font-weight:700;line-height:1.1;margin-bottom:6px}
+.leg span{font-size:14px;color:var(--cream-muted)}
+.leg:hover{background:var(--red);border-color:var(--red)}
+.leg:hover span{color:#fff8ee}
+@media (max-width:1080px){.legend{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.legend{grid-template-columns:1fr}.map-card{padding:8px;margin:0 -8px}.map-hint{font-size:18px}}
+
 /* drawer */
 .overlay{position:fixed;inset:0;background:rgba(10,12,9,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}
 .overlay.on{opacity:1;pointer-events:auto}
@@ -368,6 +409,11 @@ section{position:relative}
 </head>
 <body>
 <a class="skip" href="#main">К основному контенту</a>
+<div id="intro" aria-hidden="true">
+  <canvas></canvas>
+  <div class="intro-tag">грибы · люди · путешествия</div>
+  <button class="intro-skip" type="button">пропустить ▸</button>
+</div>
 
 <header id="top">
   <div class="wrap nav">
@@ -380,6 +426,7 @@ section{position:relative}
         <li><a href="#catalog">Каталог</a></li>
         <li><a href="#practices">Церемонии</a></li>
         <li><a href="#production">Производство</a></li>
+        <li><a href="#kingdom">Карта</a></li>
         <li><a href="#notes">Дневник</a></li>
         <li><a href="#contacts">Контакты</a></li>
       </ul>
@@ -401,6 +448,7 @@ section{position:relative}
   <a href="#catalog">Каталог</a>
   <a href="#practices">Церемонии</a>
   <a href="#production">Производство</a>
+  <a href="#kingdom">Карта</a>
   <a href="#notes">Дневник</a>
   <a href="#contacts">Контакты</a>
   <a class="btn btn-red" style="margin-top:24px;align-self:flex-start;font-family:var(--body);font-size:16px" href="https://t.me/KamaQQQ" target="_blank" rel="noopener">Написать Каме</a>
@@ -576,6 +624,172 @@ section{position:relative}
   </div>
 </section>
 
+<!-- MAP / KINGDOM -->
+<section class="moss pad" id="kingdom">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="entry rv" data-n="№04">Летопись</div>
+        <h2 class="h2 rv">Королевство<br><em>Мухоморье</em></h2>
+      </div>
+      <p class="lead rv">Мухоморье — не просто лавка, а целая страна. Здесь свои леса и холмы, горы и пустоши, столица у моря и дорога, уходящая во Вьетнам. Выбирай край на карте — и отправляйся в путь.</p>
+    </div>
+
+    <div class="map-card rv">
+      <div class="map-scroll">
+      <svg class="map" viewBox="0 0 1200 720" role="img" aria-labelledby="mapTitle">
+        <title id="mapTitle">Карта королевства Мухоморье</title>
+        <defs>
+          <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
+          </filter>
+          <filter id="paper">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="3"/>
+            <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.25  0 0 0 0.10 0"/>
+            <feComposite in2="SourceGraphic" operator="in"/>
+          </filter>
+          <pattern id="waves" width="60" height="26" patternUnits="userSpaceOnUse">
+            <path d="M4 14 q8 -7 16 0 t16 0" fill="none" stroke="#7c8f86" stroke-width="1.4" opacity=".45"/>
+          </pattern>
+          <radialGradient id="vign" cx="50%" cy="50%" r="70%">
+            <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#5b4320" stop-opacity=".28"/>
+          </radialGradient>
+          <g id="tree"><path d="M0 -16 L-8 2 L8 2 Z" fill="#3f5a33"/><path d="M0 -8 L-10 8 L10 8 Z" fill="#33502b"/><rect x="-1.5" y="8" width="3" height="5" fill="#5b4320"/></g>
+          <g id="peak"><path d="M-22 14 L0 -20 L22 14 Z" fill="#8a7a62"/><path d="M0 -20 L22 14 L6 14 Z" fill="#6d5f4b"/><path d="M-6 -11 L0 -20 L6 -11 L2 -8 L-2 -12 Z" fill="#f3ead6"/></g>
+          <g id="hill"><path d="M-26 8 Q0 -18 26 8 Z" fill="#9fae73"/><path d="M-12 0 q4 -3 8 0 M2 -3 q4 -3 8 0" stroke="#5f7244" stroke-width="1.5" fill="none"/></g>
+          <g id="shroom"><path d="M-11 0 Q-11 -13 0 -13 Q11 -13 11 0 Z" fill="#d23a22"/><circle cx="-5" cy="-7" r="2" fill="#f3ead6"/><circle cx="3" cy="-9" r="1.6" fill="#f3ead6"/><circle cx="6" cy="-4" r="1.4" fill="#f3ead6"/><path d="M-4 0 h8 l-1 10 h-6 Z" fill="#f3ead6" stroke="#8a7a62" stroke-width=".8"/></g>
+          <g id="smoke"><path d="M0 10 c-8 -6 8 -10 0 -16 c-8 -6 8 -10 0 -16" fill="none" stroke="#8a7a62" stroke-width="2" stroke-linecap="round"/></g>
+          <g id="nails"><rect x="-18" y="4" width="36" height="6" rx="1" fill="#8a6a44"/><path d="M-14 4v-9M-8 4v-9M-2 4v-9M4 4v-9M10 4v-9M16 4v-9" stroke="#6b6b6b" stroke-width="1.6"/></g>
+          <g id="jar"><rect x="-8" y="-12" width="16" height="20" rx="3" fill="#f3ead6" stroke="#5b4320" stroke-width="1.3"/><rect x="-6" y="-16" width="12" height="5" rx="1" fill="#5b4320"/><rect x="-8" y="-4" width="16" height="6" fill="#6f9a4a"/></g>
+        </defs>
+
+        <!-- sea -->
+        <rect width="1200" height="720" fill="#cfd8cc"/>
+        <rect width="1200" height="720" fill="url(#waves)"/>
+
+        <!-- land -->
+        <g filter="url(#rough)">
+          <path d="M150,140 C230,70 380,60 470,95 C560,130 610,80 700,70 C800,60 900,110 930,190 C960,270 1010,300 990,380 C970,460 900,480 905,560 C910,640 820,690 720,670 C640,655 600,690 520,680 C430,668 380,620 300,630 C210,640 130,600 110,520 C90,440 140,410 120,340 C100,270 90,190 150,140 Z" fill="#efe3c4" stroke="#5b4320" stroke-width="2.5"/>
+          <path d="M1040,480 C1070,455 1130,465 1140,505 C1150,545 1110,575 1075,565 C1040,555 1015,505 1040,480 Z" fill="#efe3c4" stroke="#5b4320" stroke-width="2.5"/>
+          <path d="M1010,130 C1030,118 1058,124 1060,142 C1062,160 1036,168 1020,160 C1004,152 998,140 1010,130 Z" fill="#efe3c4" stroke="#5b4320" stroke-width="2"/>
+        </g>
+        <!-- coast hatch -->
+        <path d="M150,140 C230,70 380,60 470,95 C560,130 610,80 700,70 C800,60 900,110 930,190 C960,270 1010,300 990,380 C970,460 900,480 905,560 C910,640 820,690 720,670 C640,655 600,690 520,680 C430,668 380,620 300,630 C210,640 130,600 110,520 C90,440 140,410 120,340 C100,270 90,190 150,140 Z" fill="none" stroke="#5b4320" stroke-width="1" stroke-dasharray="2 9" opacity=".5" transform="translate(600 360) scale(1.035) translate(-600 -360)"/>
+
+        <!-- regions -->
+        <g class="regions" filter="url(#rough)">
+          <a class="region" href="#catalog" data-go="Пищевые добавки" aria-label="Грибные Леса — мухомор и грибы">
+            <path d="M170,170 C240,120 380,120 430,170 C470,215 440,300 380,320 C310,340 200,320 170,270 C150,235 150,190 170,170 Z" fill="#9fb27a"/>
+          </a>
+          <a class="region" href="#catalog" data-go="Рапэ" aria-label="Пики Рапэ">
+            <path d="M560,130 C640,95 800,95 860,150 C900,190 880,260 820,280 C740,300 610,290 570,240 C540,200 530,150 560,130 Z" fill="#c4b392"/>
+          </a>
+          <a class="region" href="#catalog" data-go="Чай" aria-label="Чайные Холмы — чай и сборы">
+            <path d="M450,310 C520,280 640,300 680,340 C720,385 690,450 620,465 C540,480 450,460 430,410 C415,365 420,325 450,310 Z" fill="#c9cf8f"/>
+          </a>
+          <a class="region" href="#catalog" data-go="Наборы" aria-label="Долина Курсов — наборы">
+            <path d="M150,420 C210,380 330,390 380,430 C420,470 400,560 330,580 C250,600 160,580 140,520 C125,475 130,440 150,420 Z" fill="#e2c98f"/>
+          </a>
+          <a class="region" href="#catalog" data-go="Благовония" aria-label="Дымные Пустоши — благовония">
+            <path d="M730,330 C800,300 900,320 930,370 C955,420 920,480 860,490 C790,500 720,470 710,420 C700,380 705,345 730,330 Z" fill="#d9c7a7"/>
+          </a>
+          <a class="region" href="#catalog" data-go="Доски садху" aria-label="Гвоздевые Скалы — доски садху">
+            <path d="M480,520 C560,495 700,500 760,530 C810,560 790,630 720,645 C630,662 520,650 490,610 C465,575 460,535 480,520 Z" fill="#cdb79a"/>
+          </a>
+          <a class="region" href="#catalog" data-go="Больше" aria-label="Остров Находок — другие товары">
+            <path d="M1045,488 C1072,467 1122,476 1131,507 C1140,540 1106,562 1078,555 C1048,547 1027,508 1045,488 Z" fill="#e9b9a6"/>
+          </a>
+        </g>
+
+        <!-- icons -->
+        <g pointer-events="none">
+          <use href="#tree" x="215" y="205"/><use href="#tree" x="245" y="190"/><use href="#tree" x="380" y="200"/><use href="#tree" x="405" y="232"/><use href="#tree" x="230" y="290"/><use href="#tree" x="350" y="300"/><use href="#tree" x="195" y="260"/>
+          <use href="#shroom" x="300" y="300"/><use href="#shroom" x="265" y="185" transform="scale(1)"/>
+          <use href="#peak" x="625" y="175"/><use href="#peak" x="672" y="150"/><use href="#peak" x="790" y="160"/><use href="#peak" x="830" y="215"/><use href="#peak" x="600" y="245"/>
+          <use href="#hill" x="480" y="360"/><use href="#hill" x="650" y="380"/><use href="#hill" x="520" y="440"/><use href="#hill" x="630" y="445"/>
+          <use href="#jar" x="200" y="460"/><use href="#jar" x="355" y="470"/><use href="#jar" x="320" y="560"/>
+          <use href="#smoke" x="760" y="385"/><use href="#smoke" x="900" y="400"/><use href="#smoke" x="850" y="470"/>
+          <use href="#nails" x="530" y="545"/><use href="#nails" x="735" y="560"/><use href="#nails" x="560" y="625"/><use href="#nails" x="700" y="625"/>
+          <use href="#shroom" x="1110" y="520"/>
+        </g>
+
+        <!-- route to Vietnam -->
+        <path class="route" d="M228,612 C320,700 520,705 640,690 C800,670 930,640 1000,600 C1060,566 1110,600 1160,640 L1200,668" fill="none" stroke="#d23a22" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <a href="#notes" aria-label="Дорога во Вьетнам — дневник путешествий">
+          <g transform="translate(1004 684)">
+            <rect x="-6" y="-24" width="196" height="34" rx="17" fill="#d23a22"/>
+            <text x="92" y="-2" text-anchor="middle" class="m-btn">Дорога во Вьетнам →</text>
+          </g>
+        </a>
+
+        <!-- capital -->
+        <a href="#places" aria-label="Столица Владивосток: лавка на Лесной, 16 и Точка Камбо на Тигровой, 20а">
+          <g transform="translate(228 612)">
+            <circle r="15" fill="#d23a22" stroke="#f3ead6" stroke-width="3"/>
+            <path d="M0 -8 L2.4 -2.4 L8 -2.4 L3.4 1.2 L5 7 L0 3.6 L-5 7 L-3.4 1.2 L-8 -2.4 L-2.4 -2.4 Z" fill="#f3ead6"/>
+            <text x="26" y="-4" class="m-city">Владивосток</text>
+            <text x="26" y="16" class="m-small">столица · Лесная, 16 · Тигровая, 20а</text>
+          </g>
+        </a>
+
+        <!-- region labels -->
+        <g class="labels" pointer-events="none">
+          <text x="300" y="250" class="m-label">Грибные Леса</text>
+          <text x="300" y="272" class="m-sub">мухомор и грибы</text>
+          <text x="720" y="268" class="m-label">Пики Рапэ</text>
+          <text x="560" y="405" class="m-label">Чайные Холмы</text>
+          <text x="560" y="427" class="m-sub">чай и сборы</text>
+          <text x="265" y="505" class="m-label">Долина Курсов</text>
+          <text x="265" y="527" class="m-sub">наборы</text>
+          <text x="825" y="430" class="m-label">Дымные Пустоши</text>
+          <text x="825" y="452" class="m-sub">благовония</text>
+          <text x="635" y="598" class="m-label">Гвоздевые Скалы</text>
+          <text x="635" y="620" class="m-sub">доски садху</text>
+          <text x="1088" y="598" class="m-label sm">Остров Находок</text>
+          <text x="1098" y="228" class="m-sea">Море</text>
+          <text x="1098" y="260" class="m-sea">Мицелия</text>
+          <text x="80" y="690" class="m-sea sm">Туманный залив</text>
+        </g>
+
+        <!-- compass -->
+        <g transform="translate(1108 378)" pointer-events="none">
+          <circle r="38" fill="none" stroke="#5b4320" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <path d="M0 -46 L7 0 L0 46 L-7 0 Z" fill="#5b4320"/>
+          <path d="M-46 0 L0 -7 L46 0 L0 7 Z" fill="#8a7a62"/>
+          <path d="M0 -46 L7 0 L-7 0 Z" fill="#d23a22"/>
+          <text y="-54" text-anchor="middle" class="m-small b">С</text>
+        </g>
+
+        <!-- cartouche -->
+        <g transform="translate(930 22)" pointer-events="none">
+          <rect width="250" height="62" rx="6" fill="#f3ead6" stroke="#5b4320" stroke-width="1.5"/>
+          <rect x="5" y="5" width="240" height="52" rx="4" fill="none" stroke="#5b4320" stroke-width=".8"/>
+          <text x="125" y="30" text-anchor="middle" class="m-title">Королевство Мухоморье</text>
+          <text x="125" y="48" text-anchor="middle" class="m-small">один шаг — одна история</text>
+        </g>
+
+        <rect width="1200" height="720" filter="url(#paper)" pointer-events="none"/>
+        <rect width="1200" height="720" fill="url(#vign)" pointer-events="none"/>
+      </svg>
+      </div>
+      <p class="map-hint">Нажми на край, чтобы открыть его товары в каталоге</p>
+    </div>
+
+    <div class="legend">
+      <a class="leg rv" href="#catalog" data-go="Пищевые добавки"><b>Грибные Леса</b><span>Мухомор, ежовик, кордицепс и другие грибы — сердце королевства.</span></a>
+      <a class="leg rv" href="#catalog" data-go="Наборы"><b>Долина Курсов</b><span>Наборы и месячные курсы — для тех, кто идёт путём последовательно.</span></a>
+      <a class="leg rv" href="#catalog" data-go="Чай"><b>Чайные Холмы</b><span>Травы и чайные сочетания для неспешных пауз.</span></a>
+      <a class="leg rv" href="#catalog" data-go="Рапэ"><b>Пики Рапэ</b><span>Рапэ, трубочки курипи и всё для церемоний.</span></a>
+      <a class="leg rv" href="#catalog" data-go="Благовония"><b>Дымные Пустоши</b><span>Пало санто, белый шалфей, йерба санта.</span></a>
+      <a class="leg rv" href="#catalog" data-go="Доски садху"><b>Гвоздевые Скалы</b><span>Доски садху для практики гвоздестояния.</span></a>
+      <a class="leg rv" href="#catalog" data-go="Больше"><b>Остров Находок</b><span>Новинки и небольшие партии проекта.</span></a>
+      <a class="leg rv" href="#places"><b>Столица Владивосток</b><span>Лавка на Лесной, 16 и Точка Камбо на Тигровой, 20а.</span></a>
+    </div>
+  </div>
+</section>
+
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
     <span>Грибы</span><span>Люди</span><span>Путешествия</span><span>Грибы</span><span>Люди</span><span>Путешествия</span>
@@ -594,7 +808,7 @@ section{position:relative}
       <div class="tags"><span>мотокросс</span><span>лепка</span><span>бокс</span><span>шитьё</span><span>отливка</span><span>резьба по дереву</span><span>шелкография</span></div>
     </div>
     <div>
-      <div class="entry rv" data-n="№04">Давай знакомиться</div>
+      <div class="entry rv" data-n="№05">Давай знакомиться</div>
       <h2 class="h2 rv">Мне всегда интересно<br><em>пробовать новое</em></h2>
       <p class="about-intro rv"><strong>Меня зовут Камил, можно просто Кама.</strong> Мне самому интересна грибная культура — и особенно то, как она помогает нам делать свою жизнь лучше. Если захочешь поговорить о практиках или спросить, что у нас есть в лавке, можешь <a href="https://t.me/KamaQQQ" target="_blank" rel="noopener">написать мне в личные сообщения</a>. Всегда подскажу.</p>
       <div class="about-text clamp" id="aboutText">
@@ -624,7 +838,7 @@ section{position:relative}
       <img class="c1" src="https://static.tildacdn.com/tila3865-6366-4366-b736-633535363936/image_13.png" alt="" loading="lazy">
     </div>
     <div>
-      <div class="entry rv" data-n="№05">От процесса к продукту</div>
+      <div class="entry rv" data-n="№06">От процесса к продукту</div>
       <h2 class="h2 rv">Знаем, что стоит<br><em>за каждой баночкой</em></h2>
       <p class="lead rv">Для нас производство — не безликая линия. Это люди, внимание к деталям, работа с сырьём и постоянное желание делать всё аккуратно. Здесь можно будет заглянуть за кулисы и познакомиться с командой.</p>
       <div class="prod-points rv">
@@ -645,7 +859,7 @@ section{position:relative}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="entry rv" data-n="№06">Заходи в гости</div>
+        <div class="entry rv" data-n="№07">Заходи в гости</div>
         <h2 class="h2 rv">Два пространства.<br><em>Много поводов встретиться.</em></h2>
       </div>
       <p class="lead rv">Можно прийти за продуктами, а можно задержаться на чай, разговор или совместную практику. Оба места — во Владивостоке.</p>
@@ -687,7 +901,7 @@ section{position:relative}
 <section class="pad" id="notes">
   <div class="wrap notes">
     <div>
-      <div class="entry rv" data-n="№07">Полевые заметки</div>
+      <div class="entry rv" data-n="№08">Полевые заметки</div>
       <h2 class="h2 rv">Наш путь, люди<br><em>и маленькие открытия</em></h2>
       <p class="lead rv">Истории из Вьетнама и других мест, фотографии, короткие видео и наблюдения по пути. Заглядывай в мой дневник и группу MANJURY — там жизнь проекта за пределами сайта.</p>
       <div class="socials">
@@ -712,7 +926,7 @@ section{position:relative}
   <div class="wrap">
     <div class="contact-band">
       <div>
-        <div class="entry" data-n="№08">На связи</div>
+        <div class="entry" data-n="№09">На связи</div>
         <h2 class="h2">Есть вопросы?<br><em>Пиши — подскажем.</em></h2>
         <p class="lead">Наш менеджер свяжется с вами в ближайшее время и проконсультирует по любой теме и продукту.</p>
       </div>
@@ -914,6 +1128,198 @@ document.querySelectorAll(".rv").forEach(el => io.observe(el));
 $("#yr").textContent = new Date().getFullYear();
 
 render(); updateCart();
+
+// ===== Pixel intro =====
+(function(){
+  const intro = document.getElementById("intro");
+  if (!intro) return;
+  let seen = false;
+  try { seen = sessionStorage.getItem("mh-intro") === "1"; } catch(e) {}
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (seen || reduce) { intro.remove(); return; }
+  try { sessionStorage.setItem("mh-intro", "1"); } catch(e) {}
+  document.documentElement.classList.add("intro-on");
+
+  const cv = intro.querySelector("canvas"), ctx = cv.getContext("2d");
+  const tag = intro.querySelector(".intro-tag");
+  let W, H, C, GW, GH, cx, gy, dpr;
+  function size(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    C = Math.max(4, Math.floor(Math.min(W / 100, H / 80)));
+    GW = Math.ceil(W / C); GH = Math.ceil(H / C);
+    cx = Math.floor(GW / 2); gy = Math.floor(GH * 0.6);
+    tag.style.top = ((gy + 26) * C) + "px";
+  }
+  size();
+
+  // 16x16 amanita, R=red cap, W=spot, G=gills, S=stem, D=stem shade
+  const SPR = [
+    ".....RRRRRR.....",
+    "...RRWWRRRRRR...",
+    "..RRWWWRRRWWRR..",
+    ".RRRRWRRRRWWRRR.",
+    ".RRRRRRRRRRRRWR.",
+    "RRWWRRRRRRRRRRRR",
+    "RWWWWRRRRWWRRRRR",
+    "RRWWRRRRRWWWRRRR",
+    "RRRRRRRRRRRRRRRR",
+    ".GGGGGGGGGGGGGG.",
+    ".....SSSSSS.....",
+    "....SSSSSSSD....",
+    ".....SSSSSD.....",
+    ".....SSSSSD.....",
+    "....SSSSSSSD....",
+    "...SSSSSSSSSD..."
+  ];
+  const PAL = { R:"#d23a22", W:"#f3ead6", G:"#c9b48a", S:"#efe6d2", D:"#bfae8a" };
+  const K = 2; // grid cells per sprite pixel
+
+  // mycelium: random walkers under the ground
+  let myc = [];
+  function rng(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+  function buildMyc(){
+    const r = rng(42); myc = [];
+    for (let b = 0; b < 16; b++){
+      let x = cx, y = gy + 1, dir = r() < .5 ? -1 : 1;
+      const len = 18 + Math.floor(r() * 30);
+      for (let i = 0; i < len; i++){
+        x += r() < .75 ? dir : 0;
+        if (r() < .2) y += 1;
+        if (r() < .05) dir = -dir;
+        y = Math.min(y, gy + 7);
+        myc.push({ x, y, t: i * 26 + b * 18 });
+      }
+    }
+  }
+
+  // text mask "МУХОМОРИЕ"
+  let txt = [];
+  function buildText(){
+    const oc = document.createElement("canvas"), o = oc.getContext("2d");
+    oc.width = 120; oc.height = 14;
+    o.font = '8px "Press Start 2P", monospace';
+    o.textBaseline = "top"; o.fillStyle = "#000";
+    const s = "МУХОМОРИЕ", w = Math.ceil(o.measureText(s).width);
+    o.fillText(s, 1, 2);
+    const d = o.getImageData(0, 0, oc.width, oc.height).data;
+    txt = [];
+    for (let y = 0; y < oc.height; y++) for (let x = 0; x < oc.width; x++)
+      if (d[(y * oc.width + x) * 4 + 3] > 110) txt.push({ x: x - 1 - Math.floor(w / 2), y: y - 2 });
+  }
+
+  // background spores
+  const r2 = rng(7), stars = Array.from({ length: 70 }, () => ({ x: r2(), y: r2() * 0.55, p: r2() * 6 }));
+
+  function scene(t){
+    const cells = [];
+    const add = (x, y, c, a = 1) => cells.push({ x, y, c, a });
+    // stars
+    for (const s of stars) add(Math.floor(s.x * GW), Math.floor(s.y * GH), "#e3a63b", .25 + .35 * Math.abs(Math.sin(t / 600 + s.p)));
+    // ground
+    const gA = Math.min(1, t / 500);
+    for (let x = cx - 44; x <= cx + 44; x++){
+      const edge = 1 - Math.abs(x - cx) / 46;
+      add(x, gy, "#3f5a33", gA * edge);
+      if ((x * 7) % 5 === 0) add(x, gy - 1, "#55733f", gA * edge);
+      add(x, gy + 1, "#24301f", gA * edge * .8);
+    }
+    // falling spore
+    if (t < 1150){
+      const p = Math.min(1, t / 1100), e = p * p;
+      const sy = Math.floor(e * gy), sx = cx + Math.round(Math.sin(p * 9) * 3 * (1 - p));
+      for (let k = 0; k < 4; k++) add(sx, sy - k, "#e3a63b", 1 - k * .28);
+    }
+    // mycelium
+    if (t > 1000) for (const m of myc) if (t - 1000 > m.t) add(m.x, m.y, "#d9cba6", .42);
+    // mushroom grows bottom-up
+    if (t > 1500){
+      const rows = Math.min(16, Math.floor((t - 1500) / 55));
+      const jump = (t > 2500 && t < 2620) ? -1 : 0;
+      for (let ry = 16 - rows; ry < 16; ry++){
+        const row = SPR[ry];
+        for (let rx = 0; rx < 16; rx++){
+          const ch = row[rx]; if (ch === ".") continue;
+          for (let a = 0; a < K; a++) for (let b = 0; b < K; b++)
+            add(cx - 16 + rx * K + a, gy - 32 + ry * K + b + jump, PAL[ch]);
+        }
+      }
+    }
+    // title
+    if (t > 2500){
+      const reveal = Math.min(1, (t - 2500) / 700) * 80 - 40;
+      for (const p of txt) if (p.x <= reveal){
+        add(cx + p.x + 1, gy + 13 + p.y + 1, "#a52914");
+        add(cx + p.x, gy + 13 + p.y, "#f3ead6");
+      }
+    }
+    return cells;
+  }
+
+  function draw(cells, bgA){
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = bgA; ctx.fillStyle = "#10130e"; ctx.fillRect(0, 0, W, H);
+    for (const c of cells){
+      ctx.globalAlpha = c.a; ctx.fillStyle = c.c;
+      ctx.fillRect(c.x * C, c.y * C, C - (C > 5 ? 1 : 0), C - (C > 5 ? 1 : 0));
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  const BURST = 3900, END = 5000;
+  let t0 = 0, burstAt = BURST, parts = null, done = false;
+
+  function startBurst(t){
+    const cells = scene(t).filter(c => c.a > .2);
+    const by = gy - 6;
+    parts = cells.map(c => {
+      const dx = c.x - cx, dy = c.y - by, d = Math.hypot(dx, dy) || 1;
+      const sp = 30 + Math.random() * 90;
+      return { ...c, vx: dx / d * sp + (Math.random() - .5) * 30, vy: dy / d * sp + (Math.random() - .5) * 30 - 20 };
+    });
+    tag.classList.remove("on");
+  }
+
+  function frame(now){
+    if (done) return;
+    const t = now - t0;
+    if (t < burstAt){
+      draw(scene(t), 1);
+      if (t > 3100) tag.classList.add("on");
+    } else {
+      if (!parts) startBurst(burstAt - 1);
+      const dt = (t - burstAt) / 1000, life = (END - BURST) / 1000;
+      const k = Math.min(1, dt / life);
+      const moved = parts.map(p => ({ x: Math.round(p.x + p.vx * dt), y: Math.round(p.y + p.vy * dt + 40 * dt * dt), c: p.c, a: p.a * (1 - k) }));
+      draw(moved, Math.max(0, 1 - k * 1.6));
+      if (k >= 1) return finish();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function finish(){
+    done = true;
+    intro.classList.add("gone");
+    document.documentElement.classList.remove("intro-on");
+    setTimeout(() => intro.remove(), 400);
+  }
+
+  function skip(){
+    if (parts || done) return;
+    burstAt = Math.min(burstAt, performance.now() - t0);
+  }
+  intro.addEventListener("click", skip);
+  addEventListener("keydown", skip, { once: true });
+  addEventListener("resize", () => { size(); buildMyc(); });
+
+  const go = () => { buildMyc(); buildText(); t0 = performance.now(); requestAnimationFrame(frame); };
+  const fontReady = document.fonts && document.fonts.load ? document.fonts.load('8px "Press Start 2P"', "МУХОМОРИЕ") : Promise.resolve();
+  Promise.race([fontReady, new Promise(r => setTimeout(r, 1200))]).then(go, go);
+  draw([], 1);
+})();
 </script>
 </body>
 </html>
